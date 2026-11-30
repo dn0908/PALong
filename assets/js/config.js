@@ -18,7 +18,8 @@ window.SITE_CONFIG = {
   modelUrl: "",
 
   // Temporary concept images — replace the files or point to new ones.
-  journeyImage: "assets/images/journey-storyboard.jpg",
+  // Storyboard scenes (8 images). Leave null to use assets/images/story/panel-1..8.jpg
+  storyImages: null,
   explodedImage: "assets/images/exploded-view.jpg",
 
   // Links (fill in when ready)

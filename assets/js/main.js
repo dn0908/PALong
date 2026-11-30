@@ -13,7 +13,6 @@
   /* ---------- 1. config ---------- */
   $$(".rn").forEach((el) => (el.textContent = NAME));
   document.title = `${NAME} — Mobility changes. Independence continues.`;
-  if (CFG.journeyImage) $("#journeyImg").src = CFG.journeyImage;
   if (CFG.explodedImage) $("#explodedImg").src = CFG.explodedImage;
   if (CFG.repoUrl) $("#repoLink").href = CFG.repoUrl;
   if (CFG.contactEmail) { const c = $("#contactLink"); c.href = "mailto:" + CFG.contactEmail; c.textContent = CFG.contactEmail; }
@@ -285,30 +284,41 @@
   const walkMax = $("#walkMax"), walkOut = $("#walkOut"), share = $("#shareToggle");
   let progress = -1;
 
+  // each step: ic icon, t title, s detail, scene (POV view), say (what the robot says), expr, view, sign
+  let steps = [];
   function build() {
-    const d = DEST[state.dest], wm = +walkMax.value, steps = [];
-    steps.push({ ic: "⌂", t: "Ready check at home", s: fill("{N} checks the weather, bus pass, water and glasses.") });
+    const d = DEST[state.dest], wm = +walkMax.value;
+    steps = [];
+    steps.push({ ic: "⌂", t: "Ready check at home", s: fill("{N} checks the weather, bus pass, water and glasses."),
+      scene: "home", expr: "greeting", say: "Good morning! Clear skies today. Bus pass, water, glasses — all set?" });
     const walkLeg = (from, mins) => {
       if (mins > wm) {
-        steps.push({ ic: "↗", t: `Walk ${Math.ceil(mins / 2)} min`, s: from });
-        steps.push({ ic: "◡", t: "Rest stop", s: "Shaded bench — take 5 minutes." });
-        steps.push({ ic: "↗", t: `Walk ${Math.floor(mins / 2)} min`, s: "Steady pace, no rush." });
-      } else steps.push({ ic: "↗", t: `Walk ${mins} min`, s: from });
+        steps.push({ ic: "↗", t: `Walk ${Math.ceil(mins / 2)} min`, s: from, scene: "walk", expr: "listening", say: "Nice and steady. A bench is coming up in a few minutes." });
+        steps.push({ ic: "◡", t: "Rest stop", s: "Shaded bench — take 5 minutes.", scene: "rest", expr: "calm", say: "Bench on your right. Take five — there's no rush." });
+        steps.push({ ic: "↗", t: `Walk ${Math.floor(mins / 2)} min`, s: "Steady pace, no rush.", scene: "walk", expr: "listening", say: "Rested? Let's keep going — almost there." });
+      } else steps.push({ ic: "↗", t: `Walk ${mins} min`, s: from, scene: "walk", expr: "listening", say: "Let's go. I'll let you know about curbs and crossings." });
     };
     if (state.mode === "bus") {
       walkLeg("To the Oak St. bus stop.", d.walk + 4);
-      steps.push({ ic: "▣", t: "Route 12 · every 20 min", s: fill("Front seats on the left. {N} taps twice before your stop.") });
+      steps.push({ ic: "▣", t: "Route 12 · every 20 min", s: fill("Front seats on the left. {N} taps twice before your stop."),
+        scene: "bus", expr: "greeting", say: "Route 12 is arriving. Front seats are on the left — I'll tap twice before our stop." });
     } else if (state.mode === "ride") {
-      steps.push({ ic: "☏", t: "Book a ride by phone", s: "A ride service you can simply call (e.g., GoGoGrandparent) — no app needed." });
-      steps.push({ ic: "◉", t: "Door-to-door pickup", s: fill("{N} reminds you 10 minutes before.") });
+      steps.push({ ic: "☏", t: "Book a ride by phone", s: "A ride service you can simply call (e.g., GoGoGrandparent) — no app needed.",
+        scene: "home", expr: "thinking", say: "Shall I remind you to call the ride service at 9:30? It's just a phone call." });
+      steps.push({ ic: "◉", t: "Door-to-door pickup", s: fill("{N} reminds you 10 minutes before."),
+        scene: "car", view: "pass", expr: "greeting", say: "Your ride is here. I'll sit on the dash — enjoy the view." });
     } else if (state.mode === "friend") {
-      steps.push({ ic: "♥", t: "Ruth picks you up at 10:00", s: "Shared plan — she gets a heads-up, nothing more." });
+      steps.push({ ic: "♥", t: "Ruth picks you up at 10:00", s: "Shared plan — she gets a heads-up, nothing more.",
+        scene: "car", view: "pass", expr: "calm", say: "Ruth's here! I'll stay quiet so you two can catch up." });
     } else {
-      steps.push({ ic: "▭", t: "Drive to a familiar lot", s: "Lot B — short, known route." });
-      steps.push({ ic: "P", t: fill("Park & detach {N}"), s: "Spot saved: row C. Clip onto your bag." });
+      steps.push({ ic: "▭", t: "Drive to a familiar lot", s: "Lot B — short, known route.",
+        scene: "car", view: "driver", expr: "listening", sign: "↱  Lot B · 0.5 mi", say: "In half a mile, turn right into Lot B." });
+      steps.push({ ic: "P", t: fill("Park & detach {N}"), s: "Spot saved: row C. Clip onto your bag.",
+        scene: "park", expr: "greeting", say: "Parked in row C — saved. Lift me off the dock and clip me on." });
       walkLeg("From the lot to the entrance.", d.walk);
     }
-    steps.push({ ic: "★", t: d.place, s: share.checked ? d.social : "Enjoy — no rush to head back." });
+    steps.push({ ic: "★", t: d.place, s: share.checked ? d.social : "Enjoy — no rush to head back.",
+      scene: "arrive", expr: "greeting", say: share.checked ? `We made it! ${d.social}.` : "We made it! Take your time." });
     const ret = {
       bus: "Bus back at 1:15 pm. <b>Backup:</b> call a ride service.",
       ride: "Return pickup booked for 1:00 pm. <b>Backup:</b> Route 12 bus.",
@@ -324,24 +334,50 @@
       const li = document.createElement("li");
       li.style.animationDelay = i * 50 + "ms";
       li.innerHTML = `<span class="rc-ic" aria-hidden="true">${s.ic}</span><span><b>${s.t}</b><small>${s.s}</small></span>`;
+      li.addEventListener("click", () => { stopAuto(); progress = i; updateProgress(); });
       ol.appendChild(li);
     });
     $("#rcReturn").innerHTML = "<b>Return plan</b> — " + ret.replace("<b>Backup:</b>", "<br/><b>Backup:</b>");
+    stopAuto();
     progress = -1; updateProgress();
   }
+
+  const pov = new POV($("#pov"));
   function updateProgress() {
     const lis = $$("#rcSteps li");
     lis.forEach((li, i) => { li.classList.toggle("done", i < progress); li.classList.toggle("now", i === progress); });
     const btn = $("#practiceBtn");
-    if (progress < 0) { $("#rcProgress").textContent = "Not started"; btn.innerHTML = 'Practice this recipe <span aria-hidden="true">→</span>'; }
-    else if (progress >= lis.length) { $("#rcProgress").textContent = "Practiced ✓ — saved to your recipes"; btn.innerHTML = 'Practice again <span aria-hidden="true">↺</span>'; }
-    else { $("#rcProgress").textContent = `Step ${progress + 1} of ${lis.length}`; btn.innerHTML = 'Next step <span aria-hidden="true">→</span>'; }
+    if (progress < 0) {
+      $("#rcProgress").textContent = "Not started"; btn.innerHTML = 'Practice this recipe <span aria-hidden="true">→</span>';
+      pov.show({ scene: "home", expr: "listening", say: fill("Pick a recipe, then press Practice — I'll walk you through it.") }, "Preview");
+    } else if (progress >= lis.length) {
+      $("#rcProgress").textContent = "Practiced ✓ — saved to your recipes"; btn.innerHTML = 'Practice again <span aria-hidden="true">↺</span>';
+      pov.show({ scene: "home", expr: "greeting", say: "Home again. Nice outing! I saved this recipe for next time.", nod: true }, "Back home");
+    } else {
+      $("#rcProgress").textContent = `Step ${progress + 1} of ${lis.length}`; btn.innerHTML = 'Next step <span aria-hidden="true">→</span>';
+      pov.show(steps[progress], `Step ${progress + 1} · ${steps[progress].t}`);
+    }
   }
   $("#practiceBtn").addEventListener("click", () => {
-    const n = $$("#rcSteps li").length;
-    progress = progress >= n ? -1 : progress + 1;
-    if (progress === -1) progress = 0;
+    stopAuto();
+    const n = steps.length;
+    progress = progress >= n ? 0 : progress + 1;
     updateProgress();
+  });
+  // auto-play the whole outing in the first-person view
+  let autoT = null;
+  const playBtn = $("#povPlay");
+  function stopAuto() { clearInterval(autoT); autoT = null; playBtn.innerHTML = "▶ Play the outing"; playBtn.setAttribute("aria-pressed", "false"); }
+  playBtn.addEventListener("click", () => {
+    if (autoT) return stopAuto();
+    playBtn.innerHTML = "❚❚ Pause"; playBtn.setAttribute("aria-pressed", "true");
+    if (progress < 0 || progress >= steps.length) progress = 0; else progress++;
+    updateProgress();
+    autoT = setInterval(() => {
+      progress++;
+      updateProgress();
+      if (progress >= steps.length) stopAuto();
+    }, 4600);
   });
   $$("#recipeForm .chips").forEach((g) => $$(".chip", g).forEach((c) => c.addEventListener("click", () => {
     $$(".chip", g).forEach((x) => x.classList.toggle("active", x === c));

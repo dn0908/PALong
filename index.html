@@ -128,25 +128,50 @@
         <div class="sec-head reveal">
           <p class="kicker">02 — The problem</p>
           <h2>Driving is often the first big thing we lose. <span class="muted">And it quietly shrinks a whole world.</span></h2>
+          <p class="sec-lede">There are no clear guidelines for when to stop, so the decision often arrives late — in a crisis, with no plan for what comes next. Especially in rural and suburban areas with little transit, losing the car can mean losing the routine.</p>
         </div>
-        <div class="stats">
-          <article class="stat reveal">
-            <p class="stat-num">~2×</p>
-            <p>odds of depressive symptoms after driving cessation, alongside declines in physical, social and cognitive functioning.</p>
-            <p class="src">Chihuri et al., 2016 · review of 16 studies</p>
+        <div class="charts" id="charts">
+          <article class="chart-card reveal" data-chart="dep">
+            <p class="chart-k">Mental health</p>
+            <h3>Stopping driving nearly <em>doubles</em> the odds of depressive symptoms</h3>
+            <div class="bars">
+              <div class="bar-row"><span class="bar-l">Still driving</span><div class="bar-track"><i class="bar" style="--v:.4"></i></div><b class="count" data-to="1" data-dec="2">1.00</b></div>
+              <div class="bar-row"><span class="bar-l">Stopped driving</span><div class="bar-track"><i class="bar is-hot" style="--v:.764"></i><i class="ci" style="--a:.644;--b:.908"></i></div><b class="count" data-to="1.91" data-dec="2">0</b></div>
+            </div>
+            <p class="chart-note">Pooled odds ratio from 5 studies (95% CI 1.61–2.27). Reference = current drivers.</p>
+            <p class="src">Chihuri et al., 2016 · J Am Geriatr Soc</p>
           </article>
-          <article class="stat reveal">
-            <p class="stat-num">Gray<br/>area</p>
-            <p>There are no clear guidelines for when to stop. The decision arrives late, often in a crisis, with no plan for what comes next.</p>
-            <p class="src">Dickerson et al., 2024 · planning matters</p>
+          <article class="chart-card reveal" data-chart="years">
+            <p class="chart-k">Life after the keys</p>
+            <h3>Most people outlive their driving by <em>7–10 years</em></h3>
+            <div class="timeline-chart">
+              <div class="tl-row"><span class="bar-l">Men</span><div class="tl-track"><i class="tl-drive" style="--w:52.4%">Driving ≈ 11 yrs</i><i class="tl-after" style="--w:33.3%">≈ 7 yrs</i></div></div>
+              <div class="tl-row"><span class="bar-l">Women</span><div class="tl-track"><i class="tl-drive" style="--w:52.4%">Driving ≈ 11 yrs</i><i class="tl-after" style="--w:47.6%">≈ 10 yrs</i></div></div>
+              <div class="tl-axis"><span>Age 70–74</span><span>+21 yrs</span></div>
+            </div>
+            <p class="chart-note">Years still driving vs. years depending on other transportation, for drivers aged 70–74.</p>
+            <p class="src">Foley et al., 2002 · Am J Public Health</p>
           </article>
-          <article class="stat reveal">
-            <p class="stat-num">0</p>
-            <p>existing tools that follow you out of the car. In rural and suburban areas with scarce transit, leaving the car means leaving the routine.</p>
-            <p class="src">Our gap analysis</p>
+          <article class="chart-card reveal" data-chart="ltc">
+            <p class="chart-k">Independence</p>
+            <h3>Former drivers were nearly <em>5×</em> as likely to enter long-term care</h3>
+            <div class="dots-chart" aria-hidden="true">
+              <div><span class="dots" data-n="1"></span><span class="bar-l">Current drivers</span></div>
+              <div><span class="dots is-hot" data-n="5"></span><span class="bar-l">Former drivers</span></div>
+            </div>
+            <p class="chart-note">Relative likelihood of admission to long-term care, from one study in the review.</p>
+            <p class="src">Reported in Chihuri et al., 2016</p>
+          </article>
+          <article class="chart-card reveal" data-chart="lic">
+            <p class="chart-k">Who this affects</p>
+            <h3><em class="count" data-to="81" data-suffix="%">0%</em> of U.S. adults 65+ hold a driver's license</h3>
+            <div class="donut-wrap">
+              <svg class="donut" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" class="d-bg"/><circle cx="60" cy="60" r="48" class="d-fg" style="--p:.81"/></svg>
+              <p class="donut-txt">of <b>39.5 million</b> older adults — almost all of whom will face the transition.</p>
+            </div>
+            <p class="src">AAA Foundation for Traffic Safety, 2015</p>
           </article>
         </div>
-
         <div class="compare reveal">
           <h3>Why a robot — and not another app?</h3>
           <div class="compare-grid">
@@ -268,8 +293,10 @@
         <div class="sec-head reveal">
           <p class="kicker">04 — Outing recipes</p>
           <h2>Not a route. A recipe for getting there — <span class="muted">with rests, backups, and people built in.</span></h2>
+          <p class="sec-lede">Build a recipe, then practice it from your own point of view — with <span class="rn">[NAME]</span> docked on the dashboard or clipped to your bag.</p>
         </div>
         <div class="recipe reveal">
+          <div class="recipe-left">
           <form class="recipe-form" id="recipeForm" onsubmit="return false">
             <fieldset>
               <legend>Where to?</legend>
@@ -297,6 +324,8 @@
             </fieldset>
             <p class="form-note">Ride services can include accessible, phone-call options such as GoGoGrandparent — no smartphone required.</p>
           </form>
+          <div class="pov" id="pov"></div>
+          </div>
 
           <article class="recipe-card" id="recipeCard" aria-live="polite">
             <header>
@@ -322,10 +351,32 @@
           <p class="kicker">05 — The journey</p>
           <h2>From stressed &amp; hesitant <span class="muted">to active &amp; independent.</span></h2>
         </div>
-        <figure class="journey reveal">
-          <img id="journeyImg" src="assets/images/journey-storyboard.jpg" alt="Storyboard in eight panels: the challenge, planning together, attach and go, on the road, staying safe, park and transition, staying connected, and a new way forward by bus." loading="lazy" />
-          <figcaption>Concept storyboard — temporary artwork.</figcaption>
-        </figure>
+        <div class="story reveal" id="story">
+          <div class="story-main">
+            <div class="story-stage" id="storyStage">
+              <div class="story-frames" id="storyFrames"></div>
+              <div class="story-ctrl">
+                <button type="button" id="storyPrev" aria-label="Previous scene">←</button>
+                <button type="button" id="storyPlay" aria-label="Pause">❚❚</button>
+                <button type="button" id="storyNext" aria-label="Next scene">→</button>
+              </div>
+            </div>
+            <div class="story-side">
+              <div class="story-overlay">
+                <span class="story-step" id="storyStep">01 / 08</span>
+                <h3 id="storyTitle"></h3>
+                <p id="storyText"></p>
+                <p class="story-says" id="storySaysWrap"><b class="rn">[NAME]</b><span id="storySays"></span></p>
+              </div>
+              <div class="story-mood" aria-hidden="true">
+                <div class="mood-bar"><i id="moodBar"></i></div>
+                <div class="mood-l"><span>Stressed &amp; hesitant</span><span>Active &amp; independent</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="story-thumbs" id="storyThumbs" role="tablist" aria-label="Storyboard scenes"></div>
+          <p class="story-cap">Concept storyboard — temporary artwork. Use ← → keys to step through.</p>
+        </div>
         <div class="journey-steps reveal">
           <div><span class="js-n p1c">1–2</span><b>Plan together</b><p>At home, set goals and build a recipe at your own pace.</p></div>
           <div><span class="js-n p1c">3–5</span><b>Drive with support</b><p>Brief voice prompts, seatbelt taps, early safety alerts.</p></div>
@@ -371,6 +422,80 @@
           <div><b>2 docks</b><span>Magnetic dashboard + seatbelt haptic</span></div>
           <div><b>Offline</b><span>On-board voice &amp; state manager, no cloud required</span></div>
         </div>
+
+        <div class="software" id="software">
+          <div class="sw-head reveal">
+            <p class="kicker">Software</p>
+            <h3>Everything runs on the robot. <span class="muted">Nothing leaves it unless you say so.</span></h3>
+            <p class="muted">Offline voice, a context-aware state manager, and outing recipes stored locally. Click a module, or trace a real request through the system.</p>
+          </div>
+
+          <div class="arch-wrap reveal">
+            <div class="arch" id="arch">
+              <svg class="arch-edges" id="archEdges" aria-hidden="true"></svg>
+              <div class="lane"><p class="lane-t">01 Sense</p>
+                <button class="node" data-id="mic">Mic array + DSP</button>
+                <button class="node" data-id="imu">IMU motion</button>
+                <button class="node" data-id="dock">Dock sensor</button>
+                <button class="node" data-id="gps">GPS</button>
+              </div>
+              <div class="lane"><p class="lane-t">02 Understand</p>
+                <button class="node" data-id="wake">Wake word + VAD</button>
+                <button class="node" data-id="stt">Speech-to-text</button>
+                <button class="node" data-id="intent">Intent parser</button>
+                <button class="node" data-id="ctx">Context detector</button>
+                <button class="node" data-id="loc">Location &amp; parking memory</button>
+              </div>
+              <div class="lane"><p class="lane-t">03 Decide</p>
+                <button class="node core" data-id="state">State manager</button>
+                <button class="node core" data-id="policy">Behavior policy</button>
+                <button class="node" data-id="recipe">Outing recipe engine</button>
+                <button class="node" data-id="store">Local storage</button>
+              </div>
+              <div class="lane"><p class="lane-t">04 Act</p>
+                <button class="node" data-id="tts">Voice (TTS)</button>
+                <button class="node" data-id="face">Face display</button>
+                <button class="node" data-id="motion">Head motion</button>
+                <button class="node" data-id="haptic">Seatbelt haptics</button>
+                <button class="node opt" data-id="share">Opt-in sharing</button>
+              </div>
+            </div>
+            <aside class="arch-side">
+              <div class="node-info" id="nodeInfo" aria-live="polite">
+                <p class="ni-k" id="niK">Module</p>
+                <h4 id="niT">Tap any module</h4>
+                <p id="niD">See what it does, what it could be built with, and why.</p>
+                <p class="ni-tech" id="niTech"></p>
+              </div>
+              <div class="trace">
+                <p class="panel-label">Trace a request</p>
+                <div class="trace-btns" id="traceBtns"></div>
+                <pre class="console" id="console" aria-live="polite">// pick a request to watch it flow through the system</pre>
+              </div>
+            </aside>
+          </div>
+
+          <div class="sw-row">
+            <div class="ctx-demo reveal">
+              <p class="panel-label">Context-aware behavior — pick a situation</p>
+              <div class="chips" id="ctxChips">
+                <button class="chip active" data-s="home">At home</button>
+                <button class="chip" data-s="dash">Driving · dash</button>
+                <button class="chip" data-s="belt">Driving · seatbelt</button>
+                <button class="chip" data-s="park">Parked</button>
+                <button class="chip" data-s="walk">Walking</button>
+              </div>
+              <div class="ctx-body">
+                <div class="ctx-robot" id="ctxRobot"></div>
+                <table class="policy" id="policyTbl"><tbody></tbody></table>
+              </div>
+            </div>
+            <div class="features reveal">
+              <p class="panel-label">Key functions — hover to see the modules behind them</p>
+              <div class="feat-grid" id="featGrid"></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -379,45 +504,75 @@
       <div class="container">
         <div class="sec-head reveal">
           <p class="kicker">07 — Research</p>
-          <h2>Finding → design implication. <span class="muted">Literature first; our own tests are marked as planned.</span></h2>
+          <h2>What the research told us — <span class="muted">and what we designed because of it.</span></h2>
         </div>
-        <div class="research">
-          <article class="rcard reveal">
-            <p class="badge b-lit">Literature</p>
-            <h3>Driving cessation harms well-being</h3>
-            <p class="find">Systematic review of 16 studies: cessation linked to declines in physical, social and cognitive functioning and nearly doubled odds of depressive symptoms.</p>
-            <p class="impl"><b>So we…</b> support independence and social connection <em>before, during and after</em> cessation — not only on the road.</p>
-            <a href="https://doi.org/10.1111/jgs.13931" target="_blank" rel="noopener">Chihuri et al. (2016) ↗</a>
-          </article>
-          <article class="rcard reveal">
-            <p class="badge b-lit">Literature</p>
-            <h3>Planning beats crisis</h3>
-            <p class="find">Proactive planning, collaborative decisions and alternative transportation are key strategies for driving retirement.</p>
-            <p class="impl"><b>So we…</b> built gradual practice and personalized outing recipes into everyday trips.</p>
-            <a href="https://doi.org/10.1093/geroni/igae054" target="_blank" rel="noopener">Dickerson et al. (2024) ↗</a>
-          </article>
-          <article class="rcard reveal">
-            <p class="badge b-prior">Prior work</p>
-            <h3>Robots can coach drivers</h3>
-            <p class="find">Nagoya University's RoBoHoN Driver Agent shows conversational robots can deliver driving reminders and feedback.</p>
-            <p class="impl"><b>So we…</b> use an embodied, conversational partner — but extend it beyond the vehicle.</p>
-            <span class="ref">RoBoHoN Driver Agent (2025)</span>
-          </article>
-          <article class="rcard reveal">
-            <p class="badge b-lit">Literature</p>
-            <h3>Age changes the effect</h3>
-            <p class="find">In a simulator study with 126 participants, protective effects appeared for younger and middle-aged drivers, not older ones.</p>
-            <p class="impl"><b>So we…</b> design age-specifically: voice-first, context-aware, restrained motion while driving.</p>
-            <a href="https://doi.org/10.1016/j.jsr.2019.09.010" target="_blank" rel="noopener">Nakagawa et al. (2019) ↗</a>
-          </article>
+        <div class="rs-block">
+          <div class="rs-text reveal">
+            <p class="rs-tag">Driving retirement &amp; well-being</p>
+            <p>Chihuri et al. (2016), through a systematic review of 16 studies, found that driving cessation was associated with declines in physical, social, and cognitive functioning and nearly doubled the odds of depressive symptoms. Dickerson et al. (2024) identified proactive planning, collaborative decision-making, and alternative transportation as important strategies for driving retirement.</p>
+            <p class="rs-impl"><b>What it changed:</b> we support mobility transitions <em>before</em> driving cessation, through gradual practice and personalized outing recipes.</p>
+          </div>
+          <div class="research two">
+            <article class="rcard reveal">
+              <p class="badge b-lit">Systematic review</p>
+              <h3>16 studies · OR 1.91</h3>
+              <p class="find">Cessation linked to declines in physical, social and cognitive functioning; depressive-symptom odds nearly doubled.</p>
+              <p class="impl"><b>So we…</b> support independence and social connection before, during and after cessation.</p>
+              <a href="https://doi.org/10.1111/jgs.13931" target="_blank" rel="noopener">Chihuri et al. (2016) ↗</a>
+            </article>
+            <article class="rcard reveal">
+              <p class="badge b-lit">Strategies</p>
+              <h3>Plan · decide together · practice</h3>
+              <p class="find">Proactive planning, collaborative decision-making and alternative transportation support driving retirement.</p>
+              <p class="impl"><b>So we…</b> built recipes you plan together and practice while still driving.</p>
+              <a href="https://doi.org/10.1093/geroni/igae054" target="_blank" rel="noopener">Dickerson et al. (2024) ↗</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="rs-block">
+          <div class="rs-text reveal">
+            <p class="rs-tag">Embodied driving assistance</p>
+            <p>Nagoya University's RoBoHoN Driver Agent project (2025) demonstrates the technical potential of conversational robots for driving reminders and feedback. However, Nakagawa et al. (2019), in a simulated driving study involving 126 participants, found protective effects among younger and middle-aged drivers but not older participants. This highlights the need for age-specific interaction design and careful evaluation of driver distraction.</p>
+            <p class="rs-impl"><b>What it changed:</b> context-aware, voice-first interaction and restrained robotic expressions while driving.</p>
+          </div>
+          <div class="research two">
+            <article class="rcard reveal">
+              <p class="badge b-prior">Prior work</p>
+              <h3>Robots can coach drivers</h3>
+              <p class="find">Conversational robots can deliver driving reminders and feedback in the car.</p>
+              <p class="impl"><b>So we…</b> use an embodied partner — and extend it beyond the vehicle.</p>
+              <span class="ref">RoBoHoN Driver Agent, Nagoya University (2025)</span>
+            </article>
+            <article class="rcard reveal">
+              <p class="badge b-lit">Simulator study · n = 126</p>
+              <h3>Age changes the effect</h3>
+              <div class="age-chart" aria-label="Protective effect observed for younger and middle-aged drivers, not for older drivers">
+                <div><span>Younger</span><i class="ok">✓</i></div>
+                <div><span>Middle-aged</span><i class="ok">✓</i></div>
+                <div><span>Older</span><i class="no">✕</i></div>
+              </div>
+              <p class="impl"><b>So we…</b> design for older drivers specifically: voice-first, minimal motion, haptics for routine cues.</p>
+              <a href="https://doi.org/10.1016/j.jsr.2019.09.010" target="_blank" rel="noopener">Nakagawa et al. (2019) ↗</a>
+            </article>
+          </div>
+        </div>
+
+        <div class="research planned-row">
           <article class="rcard rcard-planned reveal">
             <p class="badge b-plan">Planned</p>
-            <h3>Our validation</h3>
+            <h3>Our own validation</h3>
             <ul>
-              <li>Co-design sessions with older drivers and families</li>
-              <li>Driver distraction check in a simulator</li>
-              <li>Field pilot of outing recipes over several weeks</li>
+              <li>Co-design sessions with older drivers and their families</li>
+              <li>Driver-distraction check in a driving simulator</li>
+              <li>Multi-week field pilot of outing recipes</li>
             </ul>
+          </article>
+          <article class="rcard reveal">
+            <p class="badge b-lit">Context</p>
+            <h3>Life after the keys</h3>
+            <p class="find">Drivers aged 70–74 can expect about 11 more years of driving, then roughly 7 (men) to 10 (women) years relying on other transportation.</p>
+            <a href="https://doi.org/10.2105/ajph.92.8.1284" target="_blank" rel="noopener">Foley et al. (2002) ↗</a>
           </article>
         </div>
       </div>
@@ -490,7 +645,9 @@
 
   <script src="assets/js/config.js"></script>
   <script src="assets/js/robot.js"></script>
+  <script src="assets/js/pov.js"></script>
   <script src="assets/js/main.js"></script>
+  <script src="assets/js/features.js"></script>
   <script type="importmap">
     { "imports": {
         "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
