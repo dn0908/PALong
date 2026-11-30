@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>[NAME] — Mobility changes. Independence continues.</title>
+  <meta name="description" content="A portable companion robot that helps older adults drive safely, learn new ways to get around, and stay independent after they stop driving." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='10' width='56' height='44' rx='18' fill='%23141c2b'/%3E%3Cpath d='M18 34q6-9 12 0M34 34q6-9 12 0' stroke='%237fd8ff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- ===================== INTRO ===================== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <div class="intro-inner">
+      <p class="intro-word">//<span class="rn">[NAME]</span>/</p>
+      <p class="intro-sub">a companion for life beyond driving</p>
+    </div>
+    <button class="intro-skip" type="button">Skip intro</button>
+  </div>
+
+  <!-- ===================== NAV ===================== -->
+  <header class="nav" id="nav">
+    <a class="logo" href="#overview" aria-label="Back to overview">
+      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
+      <span class="rn">[NAME]</span>
+    </a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <a href="#overview">Overview</a>
+      <a href="#experience">Experience</a>
+      <a href="#design">Design</a>
+      <a href="#research">Research</a>
+      <a href="#team">Team</a>
+    </nav>
+    <div class="nav-right">
+      <button class="textsize" id="textSize" type="button" aria-pressed="false" title="Larger text">A<sup>+</sup></button>
+      <a class="btn btn-pill" href="#open-source">Open Source</a>
+      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ===================== HERO / OVERVIEW ===================== -->
+    <section class="hero" id="overview">
+      <div class="grid-bg" aria-hidden="true"></div>
+      <div class="hero-wrap">
+        <div class="hero-copy">
+          <p class="eyebrow"><span class="dot-live"></span> Human-Centered Robotics for Longevity</p>
+          <h1 class="hero-title">
+            <span class="line"><span>Mobility changes.</span></span>
+            <span class="line"><span>Independence</span></span>
+            <span class="line"><span class="accent">continues.</span></span>
+          </h1>
+          <p class="hero-lede">Meet <strong class="rn">[NAME]</strong> — a portable robot that rides on your dashboard, taps gently on your seatbelt, and clips to your bag when you step out. It helps older adults drive safely today, practice new ways to get around, and stay connected after the keys are handed over.</p>
+          <div class="hero-cta">
+            <a class="btn btn-dark" href="#try">Try the simulator <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="#recipes">Build an outing recipe</a>
+          </div>
+        </div>
+
+        <div class="hero-stage" id="heroStage">
+          <div class="stage-blob" aria-hidden="true"></div>
+          <div class="hero-robot" id="heroRobot"></div>
+          <img class="hero-img" id="heroImg" alt="" hidden />
+          <div class="bubble" id="heroBubble" role="status" aria-live="polite">Hello! Move your cursor — I'm listening.</div>
+          <!-- callouts -->
+          <button class="callout c1" data-act="greeting" type="button"><span class="cdot"></span><span class="clabel"><b>Expressive face</b>Warm, simple cues</span></button>
+          <button class="callout c2" data-act="nod" type="button"><span class="cdot"></span><span class="clabel"><b>Pitch ±20° · Yaw ±45°</b>Nods, turns to who it's addressing</span></button>
+          <button class="callout c3" data-act="listening" type="button"><span class="cdot"></span><span class="clabel"><b>Voice-first</b>On-board speech, no screen tapping</span></button>
+          <button class="callout c4" data-act="haptic" type="button"><span class="cdot"></span><span class="clabel"><b>Seatbelt haptics</b>Guidance without eyes off road</span></button>
+          <button class="callout c5" data-act="bag" type="button"><span class="cdot"></span><span class="clabel"><b>Detach &amp; clip</b>Goes with you beyond the car</span></button>
+        </div>
+      </div>
+
+      <div class="phases" role="tablist" aria-label="Life-course phases">
+        <button class="phase p1 active" role="tab" aria-selected="true" data-phase="drive">
+          <span class="ph-num">01</span><span class="ph-name">Drive</span>
+          <span class="ph-desc">Co-pilot on the dashboard: calm, voice-first reminders that respect your control.</span>
+        </button>
+        <button class="phase p2" role="tab" aria-selected="false" data-phase="transition">
+          <span class="ph-num">02</span><span class="ph-name">Transition</span>
+          <span class="ph-desc">Practice buses, rides and walks while you still drive — before you have to.</span>
+        </button>
+        <button class="phase p3" role="tab" aria-selected="false" data-phase="live">
+          <span class="ph-num">03</span><span class="ph-name">Live</span>
+          <span class="ph-desc">Keep visiting the places and people you love, with outing recipes you built.</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- marquee -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>Drive</span><i>✦</i><span>Transition</span><i>✦</i><span>Live</span><i>✦</i><span>Outing recipes</span><i>✦</i><span>Open-source hardware</span><i>✦</i><span>$199 target</span><i>✦</i><span>No subscription</span><i>✦</i>
+        <span>Drive</span><i>✦</i><span>Transition</span><i>✦</i><span>Live</span><i>✦</i><span>Outing recipes</span><i>✦</i><span>Open-source hardware</span><i>✦</i><span>$199 target</span><i>✦</i><span>No subscription</span><i>✦</i>
+      </div>
+    </div>
+
+    <!-- ===================== 3D SHOWCASE (scroll-driven) ===================== -->
+    <section class="showcase" id="meet" aria-label="3D view of the robot">
+      <div class="sc-sticky">
+        <div class="sc-copy">
+          <p class="kicker">01 — Meet <span class="rn">[NAME]</span></p>
+          <ol class="sc-steps" id="scSteps">
+            <li class="on"><span class="sc-n">01</span><div><b>A face that feels familiar</b><p>A small screen with a handful of warm expressions — easy to read at a glance, never busy.</p></div></li>
+            <li><span class="sc-n">02</span><div><b>Nods, turns, attends</b><p>Two motors: pitch ±20° to acknowledge, yaw ±45° to face whoever it's talking to.</p></div></li>
+            <li><span class="sc-n">03</span><div><b>Open inside</b><p>Single-board computer, mics, speaker, GPS, battery — off-the-shelf parts anyone can repair.</p></div></li>
+            <li><span class="sc-n">04</span><div><b>Lifts off the dock</b><p>Magnetic dock in the car; a keyring loop on the fixed body for your bag.</p></div></li>
+            <li><span class="sc-n">05</span><div><b>Ready for the next outing</b><p>From co-pilot to walking partner — one companion across the whole transition.</p></div></li>
+          </ol>
+          <div class="sc-progress" aria-hidden="true"><i id="scBar"></i></div>
+        </div>
+        <div class="sc-canvas" id="scCanvas">
+          <div class="sc-fallback" id="scFallback"></div>
+          <div class="sc-labels" id="scLabels" aria-hidden="true"></div>
+          <p class="sc-hint" id="scHint">Scroll to explore · drag to rotate</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== PROBLEM ===================== -->
+    <section class="section" id="problem">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">02 — The problem</p>
+          <h2>Driving is often the first big thing we lose. <span class="muted">And it quietly shrinks a whole world.</span></h2>
+        </div>
+        <div class="stats">
+          <article class="stat reveal">
+            <p class="stat-num">~2×</p>
+            <p>odds of depressive symptoms after driving cessation, alongside declines in physical, social and cognitive functioning.</p>
+            <p class="src">Chihuri et al., 2016 · review of 16 studies</p>
+          </article>
+          <article class="stat reveal">
+            <p class="stat-num">Gray<br/>area</p>
+            <p>There are no clear guidelines for when to stop. The decision arrives late, often in a crisis, with no plan for what comes next.</p>
+            <p class="src">Dickerson et al., 2024 · planning matters</p>
+          </article>
+          <article class="stat reveal">
+            <p class="stat-num">0</p>
+            <p>existing tools that follow you out of the car. In rural and suburban areas with scarce transit, leaving the car means leaving the routine.</p>
+            <p class="src">Our gap analysis</p>
+          </article>
+        </div>
+
+        <div class="compare reveal">
+          <h3>Why a robot — and not another app?</h3>
+          <div class="compare-grid">
+            <div class="cmp"><p class="cmp-t">Rides from family</p><p>Helpful, but can feel like being a burden and rules out spontaneous outings.</p></div>
+            <div class="cmp"><p class="cmp-t">In-car alerts &amp; voice assistants</p><p>Rigid, overwhelming, and they stay behind when the engine turns off.</p></div>
+            <div class="cmp"><p class="cmp-t">Caregiver GPS trackers</p><p>Useful for safety, but often feel like surveillance rather than support.</p></div>
+            <div class="cmp cmp-ours"><p class="cmp-t"><span class="rn">[NAME]</span></p><p>An embodied partner using touch, gesture and conversation — supportive without taking control, and portable from dashboard to daypack.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== EXPERIENCE: SIMULATOR ===================== -->
+    <section class="section section-dark" id="experience">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">03 — Experience</p>
+          <h2>One companion, three places to be. <span class="muted">Try how <span class="rn">[NAME]</span> talks, taps and turns.</span></h2>
+        </div>
+
+        <div class="window reveal" id="try">
+          <div class="win-bar">
+            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-title"><span class="rn">[NAME]</span> · behavior simulator</span>
+            <span class="win-tag">Simulation</span>
+          </div>
+          <div class="win-tabs" role="tablist" aria-label="Dock context">
+            <button role="tab" class="wtab active" aria-selected="true" data-ctx="dash">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Dashboard dock</button>
+            <button role="tab" class="wtab" aria-selected="false" data-ctx="belt">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 18M9 3l10 13" fill="none" stroke="currentColor" stroke-width="2"/></svg>Seatbelt dock</button>
+            <button role="tab" class="wtab" aria-selected="false" data-ctx="bag">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Bag clip</button>
+          </div>
+          <div class="win-body">
+            <div class="sim-stage" id="simStage" data-ctx="dash">
+              <div class="sim-scene" aria-hidden="true">
+                <div class="scene-dash"></div>
+                <div class="scene-belt"></div>
+                <div class="scene-bag"></div>
+                <span class="seat seat-driver">Driver</span>
+                <span class="seat seat-pass">Passenger</span>
+              </div>
+              <div class="sim-robot" id="simRobot"></div>
+              <div class="haptic-meter" id="hapticMeter" aria-hidden="true"></div>
+              <div class="caption" id="simCaption" role="status" aria-live="polite">
+                <span class="cap-who"><span class="rn">[NAME]</span></span>
+                <span class="cap-text">Pick a scenario or play with expressions and motion.</span>
+              </div>
+            </div>
+
+            <div class="sim-panel">
+              <div class="panel-group">
+                <p class="panel-label">Scenarios</p>
+                <div class="scenarios" id="scenarios"></div>
+              </div>
+              <div class="panel-group">
+                <p class="panel-label">Expression</p>
+                <div class="chips" id="exprChips">
+                  <button class="chip" data-expr="greeting">Greeting</button>
+                  <button class="chip active" data-expr="listening">Listening</button>
+                  <button class="chip" data-expr="concern">Concern</button>
+                  <button class="chip" data-expr="thinking">Thinking</button>
+                  <button class="chip" data-expr="calm">Calm</button>
+                </div>
+              </div>
+              <div class="panel-group">
+                <p class="panel-label">Motion</p>
+                <div class="chips">
+                  <button class="chip" id="btnNod">Nod <small>acknowledge</small></button>
+                  <button class="chip" id="btnShake">Shake <small>correct</small></button>
+                </div>
+                <label class="slider"><span>Pitch <output id="pitchOut">0°</output></span>
+                  <input type="range" id="pitch" min="-20" max="20" value="0" /></label>
+                <label class="slider"><span>Yaw <output id="yawOut">0°</output></span>
+                  <input type="range" id="yaw" min="-45" max="45" value="0" /></label>
+              </div>
+              <p class="panel-note">Restrained by design: while the car is moving, <span class="rn">[NAME]</span> speaks briefly, avoids animations that pull the eye, and lets haptics carry routine cues.</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- car to bag -->
+        <div class="dock-swap reveal" id="dockSwap">
+          <div class="swap-copy">
+            <p class="kicker">Car → bag</p>
+            <h3>Parks with you. Then walks with you.</h3>
+            <ol class="swap-steps">
+              <li data-i="0" class="on"><b>Docked.</b> Magnetic alignment plus a mechanical latch keep it steady on the dash.</li>
+              <li data-i="1"><b>Detach.</b> It saves where you parked and what's next on your outing.</li>
+              <li data-i="2"><b>Clip on.</b> The keyring loop sits on the fixed body — the head still moves freely.</li>
+            </ol>
+            <button class="btn btn-light" id="swapBtn" type="button">Detach &amp; go <span aria-hidden="true">→</span></button>
+          </div>
+          <div class="swap-scene" id="swapScene" aria-label="Animation: robot moves from the car dashboard to a bag clip" role="img">
+            <svg class="swap-car" viewBox="0 0 300 200" aria-hidden="true">
+              <path d="M10 150 Q150 70 290 150 L290 200 L10 200Z" fill="#26324a"/>
+              <path d="M10 150 Q150 70 290 150" fill="none" stroke="#3b4a66" stroke-width="6"/>
+              <circle cx="80" cy="175" r="38" fill="none" stroke="#3b4a66" stroke-width="10"/>
+              <ellipse cx="190" cy="112" rx="34" ry="8" fill="#7fd8ff" opacity=".35"/>
+              <ellipse cx="190" cy="110" rx="28" ry="6" fill="#3b4a66"/>
+            </svg>
+            <svg class="swap-bag" viewBox="0 0 220 240" aria-hidden="true">
+              <path d="M70 70 V50 a40 40 0 0 1 80 0 V70" fill="none" stroke="#f2b544" stroke-width="12"/>
+              <rect x="20" y="70" width="180" height="160" rx="34" fill="#f2b544"/>
+              <rect x="50" y="150" width="120" height="56" rx="16" fill="#e0a12d"/>
+              <rect x="98" y="62" width="24" height="34" rx="8" fill="#d0d8e2" stroke="#5f6f84" stroke-width="3"/>
+            </svg>
+            <div class="swap-robot" id="swapRobot"></div>
+            <svg class="swap-arc" viewBox="0 0 600 300" aria-hidden="true"><path d="M180 150 Q330 -20 470 130" fill="none" stroke="#7fd8ff" stroke-width="3" stroke-dasharray="6 10"/></svg>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== OUTING RECIPES ===================== -->
+    <section class="section" id="recipes">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">04 — Outing recipes</p>
+          <h2>Not a route. A recipe for getting there — <span class="muted">with rests, backups, and people built in.</span></h2>
+        </div>
+        <div class="recipe reveal">
+          <form class="recipe-form" id="recipeForm" onsubmit="return false">
+            <fieldset>
+              <legend>Where to?</legend>
+              <div class="chips" data-name="dest">
+                <button type="button" class="chip active" data-v="market">Farmers market</button>
+                <button type="button" class="chip" data-v="library">Library</button>
+                <button type="button" class="chip" data-v="cafe">Friend's café</button>
+                <button type="button" class="chip" data-v="clinic">Clinic</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>How?</legend>
+              <div class="chips" data-name="mode">
+                <button type="button" class="chip active" data-v="bus">Walk + bus</button>
+                <button type="button" class="chip" data-v="ride">Ride service</button>
+                <button type="button" class="chip" data-v="friend">Ride with a friend</button>
+                <button type="button" class="chip" data-v="drive">Drive &amp; walk (practice)</button>
+              </div>
+            </fieldset>
+            <fieldset>
+              <legend>Comfort</legend>
+              <label class="slider"><span>Longest walk before a rest <output id="walkOut">8 min</output></span>
+                <input type="range" id="walkMax" min="3" max="20" value="8" /></label>
+              <label class="check"><input type="checkbox" id="shareToggle" checked /> Invite someone to join or hear how it went</label>
+            </fieldset>
+            <p class="form-note">Ride services can include accessible, phone-call options such as GoGoGrandparent — no smartphone required.</p>
+          </form>
+
+          <article class="recipe-card" id="recipeCard" aria-live="polite">
+            <header>
+              <p class="rc-tag">Outing recipe</p>
+              <h3 id="rcTitle">Saturday at the farmers market</h3>
+              <p class="rc-meta" id="rcMeta"></p>
+            </header>
+            <ol class="rc-steps" id="rcSteps"></ol>
+            <div class="rc-return" id="rcReturn"></div>
+            <footer class="rc-foot">
+              <button class="btn btn-dark btn-sm" id="practiceBtn" type="button">Practice next step <span aria-hidden="true">→</span></button>
+              <span class="rc-progress" id="rcProgress">Not started</span>
+            </footer>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== JOURNEY ===================== -->
+    <section class="section section-soft" id="journey">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">05 — The journey</p>
+          <h2>From stressed &amp; hesitant <span class="muted">to active &amp; independent.</span></h2>
+        </div>
+        <figure class="journey reveal">
+          <img id="journeyImg" src="assets/images/journey-storyboard.jpg" alt="Storyboard in eight panels: the challenge, planning together, attach and go, on the road, staying safe, park and transition, staying connected, and a new way forward by bus." loading="lazy" />
+          <figcaption>Concept storyboard — temporary artwork.</figcaption>
+        </figure>
+        <div class="journey-steps reveal">
+          <div><span class="js-n p1c">1–2</span><b>Plan together</b><p>At home, set goals and build a recipe at your own pace.</p></div>
+          <div><span class="js-n p1c">3–5</span><b>Drive with support</b><p>Brief voice prompts, seatbelt taps, early safety alerts.</p></div>
+          <div><span class="js-n p2c">6</span><b>Park &amp; transition</b><p>Parking memory, detach, clip on, and keep going on foot.</p></div>
+          <div><span class="js-n p3c">7–8</span><b>Stay connected</b><p>Share the day with family by choice; ride the bus with confidence.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== DESIGN ===================== -->
+    <section class="section" id="design">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">06 — Design</p>
+          <h2>Simple, repairable, affordable. <span class="muted">Click a part to see what it does.</span></h2>
+        </div>
+        <div class="chips design-filter reveal" id="designFilter" role="toolbar" aria-label="Filter parts">
+          <button class="chip active" data-f="all">All</button>
+          <button class="chip" data-f="product">Product design</button>
+          <button class="chip" data-f="mech">Mechanical</button>
+          <button class="chip" data-f="hw">Hardware</button>
+          <button class="chip" data-f="sw">Software</button>
+        </div>
+        <div class="design reveal">
+          <div class="exploded" id="exploded">
+            <img id="explodedImg" src="assets/images/exploded-view.jpg" alt="Exploded view of the robot: head shell, display, pitch-yaw servo assembly, single-board computer, microphones, speaker, GPS, IMU, battery, base, magnetic dock and bag clip." loading="lazy" />
+            <!-- hotspots are injected by main.js (positions in % of the image) -->
+          </div>
+          <aside class="part-panel" id="partPanel" aria-live="polite">
+            <p class="pp-cat" id="ppCat">Overview</p>
+            <h3 id="ppName">Tap a numbered point</h3>
+            <p id="ppRole">Each module is off-the-shelf or 3D-printable, so the robot can be built, repaired and adapted by communities — not just factories.</p>
+            <p class="pp-cost" id="ppCost"></p>
+            <div class="bom">
+              <div class="bom-row"><span>Est. component cost</span><b id="bomTotal">$0</b></div>
+              <div class="bom-row"><span>Target retail (stand-alone)</span><b>$199</b></div>
+            </div>
+          </aside>
+        </div>
+        <div class="specs reveal">
+          <div><b>±20°</b><span>Pitch — nodding, acknowledgment</span></div>
+          <div><b>±45°</b><span>Yaw — head shake, facing who it addresses</span></div>
+          <div><b>2 docks</b><span>Magnetic dashboard + seatbelt haptic</span></div>
+          <div><b>Offline</b><span>On-board voice &amp; state manager, no cloud required</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== RESEARCH ===================== -->
+    <section class="section section-soft" id="research">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">07 — Research</p>
+          <h2>Finding → design implication. <span class="muted">Literature first; our own tests are marked as planned.</span></h2>
+        </div>
+        <div class="research">
+          <article class="rcard reveal">
+            <p class="badge b-lit">Literature</p>
+            <h3>Driving cessation harms well-being</h3>
+            <p class="find">Systematic review of 16 studies: cessation linked to declines in physical, social and cognitive functioning and nearly doubled odds of depressive symptoms.</p>
+            <p class="impl"><b>So we…</b> support independence and social connection <em>before, during and after</em> cessation — not only on the road.</p>
+            <a href="https://doi.org/10.1111/jgs.13931" target="_blank" rel="noopener">Chihuri et al. (2016) ↗</a>
+          </article>
+          <article class="rcard reveal">
+            <p class="badge b-lit">Literature</p>
+            <h3>Planning beats crisis</h3>
+            <p class="find">Proactive planning, collaborative decisions and alternative transportation are key strategies for driving retirement.</p>
+            <p class="impl"><b>So we…</b> built gradual practice and personalized outing recipes into everyday trips.</p>
+            <a href="https://doi.org/10.1093/geroni/igae054" target="_blank" rel="noopener">Dickerson et al. (2024) ↗</a>
+          </article>
+          <article class="rcard reveal">
+            <p class="badge b-prior">Prior work</p>
+            <h3>Robots can coach drivers</h3>
+            <p class="find">Nagoya University's RoBoHoN Driver Agent shows conversational robots can deliver driving reminders and feedback.</p>
+            <p class="impl"><b>So we…</b> use an embodied, conversational partner — but extend it beyond the vehicle.</p>
+            <span class="ref">RoBoHoN Driver Agent (2025)</span>
+          </article>
+          <article class="rcard reveal">
+            <p class="badge b-lit">Literature</p>
+            <h3>Age changes the effect</h3>
+            <p class="find">In a simulator study with 126 participants, protective effects appeared for younger and middle-aged drivers, not older ones.</p>
+            <p class="impl"><b>So we…</b> design age-specifically: voice-first, context-aware, restrained motion while driving.</p>
+            <a href="https://doi.org/10.1016/j.jsr.2019.09.010" target="_blank" rel="noopener">Nakagawa et al. (2019) ↗</a>
+          </article>
+          <article class="rcard rcard-planned reveal">
+            <p class="badge b-plan">Planned</p>
+            <h3>Our validation</h3>
+            <ul>
+              <li>Co-design sessions with older drivers and families</li>
+              <li>Driver distraction check in a simulator</li>
+              <li>Field pilot of outing recipes over several weeks</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== IMPACT / OPEN SOURCE ===================== -->
+    <section class="section section-dark" id="open-source">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">08 — Impact &amp; open source</p>
+          <h2>Built to strengthen people — <span class="muted">not replace them.</span></h2>
+        </div>
+        <div class="values">
+          <div class="value reveal"><span class="v-ic">◐</span><b>Invitation, not surveillance</b><p>Family sees only what the user chooses to share. Support stays on the user's terms.</p></div>
+          <div class="value reveal"><span class="v-ic">↻</span><b>Practice before loss</b><p>New ways of getting around are learned while driving is still an option.</p></div>
+          <div class="value reveal"><span class="v-ic">☕</span><b>Places &amp; people</b><p>Recipes are built around the café, the market, and the friend who meets you there.</p></div>
+          <div class="value reveal"><span class="v-ic">⌂</span><b>Affordable &amp; open</b><p>Open files so libraries, schools and makerspaces can build and repair their own.</p></div>
+        </div>
+        <div class="pricing">
+          <div class="price reveal"><p class="pr-label">Stand-alone robot</p><p class="pr-num">$199</p><p>Target price, all features on-board.</p></div>
+          <div class="price reveal"><p class="pr-label">Smartphone kit</p><p class="pr-num">$59</p><p>Target price, uses a phone you already own (phone not included).</p></div>
+          <div class="price reveal"><p class="pr-label">Subscription</p><p class="pr-num">$0</p><p>No subscription for essential features.</p></div>
+        </div>
+        <div class="oss reveal">
+          <div>
+            <h3>What we'll publish</h3>
+            <p class="muted">Targets, not final prices. Files are published as they're validated.</p>
+          </div>
+          <ul class="oss-list">
+            <li><b>CAD</b> STEP / STL</li><li><b>BOM</b> with sources</li><li><b>Schematics</b></li>
+            <li><b>Code</b> firmware &amp; voice</li><li><b>Assembly &amp; repair</b> guides</li><li><b>License</b> &amp; how to contribute</li>
+          </ul>
+          <a class="btn btn-light" id="repoLink" href="#open-source">View repository <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TEAM ===================== -->
+    <section class="section" id="team">
+      <div class="container">
+        <div class="sec-head reveal">
+          <p class="kicker">09 — Team</p>
+          <h2>The people behind <span class="rn">[NAME]</span>.</h2>
+        </div>
+        <div class="team">
+          <div class="member reveal"><div class="avatar">A</div><b>[Member name]</b><span>[Major] · Research &amp; UX</span></div>
+          <div class="member reveal"><div class="avatar">B</div><b>[Member name]</b><span>[Major] · Industrial design</span></div>
+          <div class="member reveal"><div class="avatar">C</div><b>[Member name]</b><span>[Major] · Hardware</span></div>
+          <div class="member reveal"><div class="avatar">D</div><b>[Member name]</b><span>[Major] · Software</span></div>
+        </div>
+        <div class="roadmap reveal">
+          <div class="rm"><span class="rm-p">P0</span><b>Story &amp; research</b><p>Homepage, problem/solution, storyboard, research links.</p><span class="rm-s s-now">In progress</span></div>
+          <div class="rm"><span class="rm-p">P1</span><b>Interaction prototype</b><p>3D robot, expression &amp; head demo, dock transition, mobile.</p><span class="rm-s">Next</span></div>
+          <div class="rm"><span class="rm-p">P2</span><b>Build &amp; open</b><p>Exploded view, outing recipe demo, open-source docs.</p><span class="rm-s">Planned</span></div>
+        </div>
+        <p class="contact reveal">Questions or want to co-design with us? <a id="contactLink" href="mailto:team@example.com">team@example.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container foot-in">
+      <div>
+        <p class="foot-logo"><span class="rn">[NAME]</span></p>
+        <p class="muted">Submission concept for <em>Human-Centered Robotics for Longevity</em> — Mobility &amp; Physical Safety / Aging Infrastructure.</p>
+      </div>
+      <p class="muted small">Web demos are simulations. They do not provide real navigation or vehicle-safety functions. Concept images are temporary.</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/robot.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script type="importmap">
+    { "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+    } }
+  </script>
+  <script type="module" src="assets/js/robot3d.js"></script>
+</body>
+</html>
