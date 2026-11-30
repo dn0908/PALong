@@ -3,13 +3,8 @@
 Homepage for a portable companion robot that helps older adults drive safely, practice new ways to get around, and stay independent after driving cessation.
 Made for the **Human-Centered Robotics for Longevity** challenge.
 
-It's a static site (plain HTML/CSS/JS), so there's no build step.
-
-## Publish on GitHub Pages
-1. Create a repository, for example `robot-site`.
-2. Upload everything in this folder (`index.html`, `assets/`, `.nojekyll`, `README.md`) to the root of the repo.
-3. Go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then pick `main` and `/ (root)`.
-4. After a minute or so the site is live at `https://<your-username>.github.io/robot-site/`.
+It's a static site (plain HTML/CSS/JS), no build step.
+=
 
 ## Change the name, images or 3D model
 Everything you'd normally change lives in **`assets/js/config.js`**:
