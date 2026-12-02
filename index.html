@@ -238,10 +238,10 @@ footer{background:var(--disp);color:#e9ecf0;padding:56px 0 40px}
 footer .mute{color:#9aa1ab}
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 40px}
 .team b{display:block}.team span{display:block;font-size:14px;color:#9aa1ab}
-.team .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
-.team .ico{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:#fff;color:#0f1114;transition:opacity .2s}
-.team .ico:hover{opacity:.75}.team .ico svg{width:15px;height:15px}
-.team .mail{margin-left:6px;font-size:12.5px;color:#6f767f;text-decoration:none;overflow-wrap:anywhere}
+.team .tlinks{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+.team .ico{display:inline-flex;align-items:center;justify-content:center;flex:none;width:24px;height:24px;line-height:0;border-radius:5px;background:#fff;color:#0f1114;transition:opacity .2s}
+.team .ico:hover{opacity:.75}.team .ico svg{display:block;flex:none}
+.team .mail{margin-left:4px;line-height:24px;font-size:12.5px;color:#6f767f;text-decoration:none;overflow-wrap:anywhere}
 .team .mail:hover{color:#9aa1ab}
 @media(max-width:700px){.team{grid-template-columns:1fr}}
 
@@ -604,9 +604,9 @@ footer .mute{color:#9aa1ab}
 <div class="wrap">
 <h2 style="font-size:clamp(28px,3.4vw,40px)">Team</h2>
 <div class="team">
-<div><b>Eunjung Kim</b><span>UX Designer · Carnegie Mellon University</span><span>Master, Interaction Design</span><p class="links"><a class="ico" href="https://www.linkedin.com/in/eunjungk" target="_blank" rel="noopener" aria-label="Eunjung Kim on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></a><a class="mail" href="mailto:eunjungk@andrew.cmu.edu">eunjungk@andrew.cmu.edu</a></p></div>
-<div><b>Chloe Kim</b><span>UX Designer · Harvard University</span><span>Master, Design Engineering</span><p class="links"><a class="ico" href="https://www.linkedin.com/in/chloeyoonyoung" target="_blank" rel="noopener" aria-label="Chloe Kim on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></a><a class="mail" href="mailto:chloe_kim@mde.harvard.edu">chloe_kim@mde.harvard.edu</a></p></div>
-<div><b>Diana Nam</b><span>Robotics Engineer · MIT</span><span>PhD, Mechanical Engineering</span><p class="links"><a class="ico" href="https://dn0908.github.io/" target="_blank" rel="noopener" aria-label="Diana Nam's website" title="Website"><svg viewBox="0 0 24 24"><use href="#i-web"/></svg></a><a class="ico" href="https://www.linkedin.com/in/dahyun-diana-nam/" target="_blank" rel="noopener" aria-label="Diana Nam on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></a><a class="mail" href="mailto:diananam@mit.edu">diananam@mit.edu</a></p></div>
+<div><b>Eunjung Kim</b><span>UX Designer · Carnegie Mellon University</span><span>Master, Interaction Design</span><p class="tlinks"><a class="ico" href="https://www.linkedin.com/in/eunjungk" target="_blank" rel="noopener" aria-label="Eunjung Kim on LinkedIn" title="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg></a><a class="mail" href="mailto:eunjungk@andrew.cmu.edu">eunjungk@andrew.cmu.edu</a></p></div>
+<div><b>Chloe Kim</b><span>UX Designer · Harvard University</span><span>Master, Design Engineering</span><p class="tlinks"><a class="ico" href="https://www.linkedin.com/in/chloeyoonyoung" target="_blank" rel="noopener" aria-label="Chloe Kim on LinkedIn" title="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg></a><a class="mail" href="mailto:chloe_kim@mde.harvard.edu">chloe_kim@mde.harvard.edu</a></p></div>
+<div><b>Diana Nam</b><span>Robotics Engineer · MIT</span><span>PhD, Mechanical Engineering</span><p class="tlinks"><a class="ico" href="https://dn0908.github.io/" target="_blank" rel="noopener" aria-label="Diana Nam's website" title="Website"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-web"/></svg></a><a class="ico" href="https://www.linkedin.com/in/dahyun-diana-nam/" target="_blank" rel="noopener" aria-label="Diana Nam on LinkedIn" title="LinkedIn"><svg width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-in"/></svg></a><a class="mail" href="mailto:diananam@mit.edu">diananam@mit.edu</a></p></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
 <symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M6.2 8.6H3.4V20h2.8V8.6zM4.8 4a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 0 0 0-3.3zM20.6 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.5.8-2.9 1.6V8.6h-2.7V20h2.8v-5.9c0-1.5.5-2.8 2.1-2.8s1.9 1.4 1.9 2.9V20h2.8v-6.6z"/></symbol>
 <symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.3 2.3 3.4 5 3.4 8.2s-1.1 5.9-3.4 8.2M12 3.8C9.7 6.1 8.6 8.8 8.6 12s1.1 5.9 3.4 8.2"/></g></symbol>
