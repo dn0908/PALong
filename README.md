@@ -3,7 +3,7 @@
 <h1 align="center">PALong</h1>
 
 <p align="center">
-  <b>A portable robot companion that supports older adults through every stage of driving,<br>from confident trips to life beyond the wheel.</b>
+  <b>PALong, a pal along the way, is a portable robot helping older adults<br>navigate trips, learn new routes and stay independent beyond driving.</b>
 </p>
 
 <p align="center">
@@ -16,7 +16,7 @@
 
 | Category | For | Team | Timeline |
 |---|---|---|---|
-| Mobility and Physical Safety | U.S. drivers 65+ | 2 UX designers, 1 robotics engineer | Nov 2026 · Round 1 |
+| Mobility and Physical Safety | U.S. drivers 65+ | 2 UX designers, 1 robotics engineer | Dec 2026 · Round 1 |
 
 <p align="center">
   <a href="#01--background">Background</a> ·
@@ -257,6 +257,7 @@ Follow each story frame by frame on the **[live page →](https://dn0908.github.
 |:-:|:-:|:-:|
 | UX Designer · Carnegie Mellon University | UX Designer · Harvard University | Robotics Engineer · MIT |
 | Master, Interaction Design | Master, Design Engineering | PhD, Mechanical Engineering |
+| [LinkedIn](https://www.linkedin.com/in/eunjungk) · <sub>eunjungk@andrew.cmu.edu</sub> | [LinkedIn](https://www.linkedin.com/in/chloeyoonyoung) · <sub>chloe_kim@mde.harvard.edu</sub> | [Website](https://dn0908.github.io/) · [LinkedIn](https://www.linkedin.com/in/dahyun-diana-nam/) · <sub>diananam@mit.edu</sub> |
 
 ---
 

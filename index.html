@@ -183,12 +183,20 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 @media(max-width:700px){.stopcard{grid-template-columns:1fr}}
 /* 4-4 neck simulator */
 .sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:24px}
-.stage{position:relative;background:#fcfcfc;border-radius:24px;min-height:440px;overflow:hidden;display:grid;place-items:center;padding:30px 20px 100px}
-.stage .seat{position:absolute;top:18px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);border:1px dashed #c4c8ce;border-radius:8px;padding:4px 9px;transition:.3s}
-.stage .seat.l{left:18px}.stage .seat.r{right:18px}.stage .seat.hot{color:var(--ink);border-color:var(--ink);border-style:solid}
-.pal{position:relative;width:430px;max-width:84vw;aspect-ratio:940/1000;perspective:800px}
+.stage{position:relative;background:#fcfcfc;border-radius:24px;min-height:440px;overflow:hidden;display:grid;place-items:center;padding:52px 20px 100px;touch-action:pan-y;cursor:crosshair;outline:none}
+.stage:focus-visible{box-shadow:0 0 0 2px var(--ink) inset}
+.stage .seat{position:absolute;top:18px;z-index:2;font:inherit;font-size:12px;font-weight:600;letter-spacing:.06em;color:#6b717a;background:transparent;border:1px dashed #c4c8ce;border-radius:8px;padding:4px 9px;transition:.3s;cursor:pointer}
+.stage .seat:hover{border-style:solid}
+.stage .seat.l{left:18px}.stage .seat.r{right:18px}.stage .seat.hot{color:#14161a;border-color:#14161a;border-style:solid}
+.stage .hint{position:absolute;top:21px;left:50%;transform:translateX(-50%);margin:0;font-size:12px;color:#8a9099;white-space:nowrap;pointer-events:none;transition:opacity .4s}
+@media(max-width:520px){.stage .hint{top:52px}}
+.pal{position:relative;width:430px;max-width:84vw;aspect-ratio:940/1000;perspective:1600px;cursor:pointer;-webkit-user-select:none;user-select:none}
+.pal img{-webkit-user-drag:none}
 .pal .base,.pal .egg{position:absolute;inset:0;width:100%;height:100%}
-.pal .bodyg{position:absolute;inset:0;transform-origin:50% 81%}
+.pal .bodyg{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.pal .bodyg .egg{clip-path:inset(0 0 19.5% 0)}
+.pal .shadow{position:absolute;left:24%;right:24%;top:79%;height:5%;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.18),transparent);pointer-events:none}
+.readout{font-size:13px;color:var(--mute);font-variant-numeric:tabular-nums;margin:0}
 .pal .led{--led:#a9c8ff;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .led path{fill:none}.led use{fill:none;stroke-linecap:round;transition:stroke .3s}
 .led .glow{stroke:var(--led);stroke-width:12;opacity:.55;filter:url(#ledGlow)}
@@ -196,8 +204,11 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .led .glow{animation:ledbreath 3s ease-in-out infinite}
 @keyframes ledbreath{50%{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.led .glow{animation:none}}
-.puck{position:absolute;z-index:1;left:50%;top:7.6%;width:31.6%;aspect-ratio:1;transform-origin:50% 60%;margin-left:-15.8%;background:#fff;border-radius:22%;padding:3.2%;box-shadow:0 6px 14px -6px rgba(0,0,0,.35),inset 0 -2px 0 #e3e5e8;transform-style:preserve-3d}
-.puck img{display:block;width:100%;height:100%;border-radius:18%;object-fit:cover;background:#000}
+.puck{position:absolute;left:50%;top:7.6%;width:31.6%;aspect-ratio:1;transform-origin:50% 50%;margin-left:-15.8%;background:#fff;border-radius:22%;padding:3.2%;box-shadow:inset 0 -2px 0 #e3e5e8;transform-style:preserve-3d;will-change:transform}
+.puck::before,.puck::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none}
+.puck::before{background:#e6e8eb;transform:translateZ(-5px)}
+.puck::after{background:#cdd1d6;transform:translateZ(-10px);box-shadow:0 8px 16px -6px rgba(0,0,0,.35)}
+.puck img{display:block;width:100%;height:100%;border-radius:18%;object-fit:cover;background:#000;transform:translateZ(.5px)}
 .stage .bub{position:absolute;left:20px;right:20px;bottom:20px;background:var(--bg);border-radius:16px;padding:12px 16px;font-size:15px;box-shadow:0 8px 24px -14px rgba(0,0,0,.3)}
 .stage .bub small{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}
 .panel{background:var(--card);border-radius:24px;padding:clamp(18px,2.4vw,28px);display:grid;gap:18px;align-content:start}
@@ -210,8 +221,6 @@ button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offse
 .scns button.on,.pills button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{border-radius:99px;padding:8px 14px;min-height:40px;font-size:14.5px;font-weight:500;display:flex;align-items:center;gap:6px}
 .pills img{width:22px;height:22px;border-radius:6px}
-.sl{display:grid;gap:6px}.sl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500}.sl output{font-variant-numeric:tabular-nums;color:var(--mute)}
-.sl input{width:100%;accent-color:var(--ink)}
 @media(max-width:860px){.sim{grid-template-columns:1fr}}
 .pmapimg{display:block;width:100%;height:auto;margin-top:18px;border-radius:16px}
 #toTop{position:fixed;right:24px;bottom:24px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px/1 Roboto,sans-serif;cursor:pointer;box-shadow:0 8px 24px -10px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
@@ -229,6 +238,11 @@ footer{background:var(--disp);color:#e9ecf0;padding:56px 0 40px}
 footer .mute{color:#9aa1ab}
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 40px}
 .team b{display:block}.team span{display:block;font-size:14px;color:#9aa1ab}
+.team .links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:12px 0 0}
+.team .ico{display:grid;place-items:center;width:24px;height:24px;border-radius:5px;background:#fff;color:#0f1114;transition:opacity .2s}
+.team .ico:hover{opacity:.75}.team .ico svg{width:15px;height:15px}
+.team .mail{margin-left:6px;font-size:12.5px;color:#6f767f;text-decoration:none;overflow-wrap:anywhere}
+.team .mail:hover{color:#9aa1ab}
 @media(max-width:700px){.team{grid-template-columns:1fr}}
 
 .hero{background:var(--field)}.hero .wrap{align-items:center}
@@ -364,7 +378,7 @@ footer .mute{color:#9aa1ab}
 <div class="htxt">
 <span class="tag">Stanford Longevity Design Challenge 2026–27</span>
 <h1>PALong</h1>
-<p class="lead">A portable robot companion that supports older adults through every stage of driving, from confident trips to life beyond the wheel.</p>
+<p class="lead">PALong, a pal along the way, is a portable robot helping older adults navigate trips, learn new routes and stay independent beyond driving.</p>
 </div>
 <div class="hgif"><img src="img/bot-hero.gif" alt="PALong on a car dashboard above the navigation screen, cycling through expressions and short lines such as Good morning, Susan and Watch the car ahead" width="1688" height="932"></div>
 </div>
@@ -375,7 +389,7 @@ footer .mute{color:#9aa1ab}
 <div><dt>Category</dt><dd>Mobility and Physical Safety</dd></div>
 <div><dt>For</dt><dd>U.S. drivers 65+</dd></div>
 <div><dt>Team</dt><dd>2 UX designers, 1 robotics engineer</dd></div>
-<div><dt>Timeline</dt><dd>Nov 2026 · Round 1</dd></div>
+<div><dt>Timeline</dt><dd>Dec 2026 · Round 1</dd></div>
 </dl>
 </div>
 
@@ -536,11 +550,12 @@ footer .mute{color:#9aa1ab}
 </div>
 
 <h3 class="rv" style="margin-top:64px;font-size:clamp(24px,2.6vw,30px)">4-4. Try it: nod and turn</h3>
-<p class="mute rv" style="margin-top:10px">Play a moment on the dashboard. The body tilts and turns on its dock; drag the sliders to try it.</p>
+<p class="mute rv" style="margin-top:10px">Play a moment on the dashboard, or move your cursor (or finger) over the stage: PALong turns and nods to follow you. Tap it to say hi.</p>
 <div class="sim rv">
-<div class="stage" id="stage">
-<span class="seat l" id="seatL">DRIVER</span><span class="seat r" id="seatR">PASSENGER</span>
-<div class="pal" aria-label="PALong on the dashboard dock">
+<div class="stage" id="stage" tabindex="0" aria-label="Robot simulator. Use the arrow keys to turn and nod PALong; press Enter for a nod.">
+<button class="seat l" id="seatL" type="button">DRIVER</button><button class="seat r" id="seatR" type="button">PASSENGER</button>
+<p class="hint" id="simHint">Move here · PALong follows you</p>
+<div class="pal" id="pal" role="button" aria-label="PALong on the dashboard dock. Activate to say hi."><span class="shadow" aria-hidden="true"></span>
 <img class="base" src="img/pal-base.png" alt="" width="752" height="800"><svg class="led" id="ring" viewBox="0 0 752 800" aria-hidden="true"><defs><filter id="ledGlow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs><path id="ledPath" d="M162 655 Q376 726 592 651" pathLength="100"/><use href="#ledPath" class="glow"/><use href="#ledPath" class="core"/></svg><div class="bodyg" id="bodyg"><img class="egg" src="img/pal-egg.png" alt="" width="752" height="800"><div class="puck" id="puck"><img id="simFace" src="img/face-01.jpg" alt="Greeting face"></div></div>
 </div>
 <div class="bub" aria-live="polite"><small>PALong</small><span id="simSay">On the dashboard: short lines, small motions, and it turns to whoever it's talking to.</span></div>
@@ -548,9 +563,8 @@ footer .mute{color:#9aa1ab}
 <div class="panel">
 <div><h4>Scenarios</h4><div class="scns" id="scns"></div></div>
 <div><h4>Expression</h4><div class="pills" id="exprs"></div></div>
-<div><h4>Motion</h4><div class="pills"><button id="mNod">↕️ Nod</button><button id="mTilt">↩️ Tilt</button><button id="mShake">↔️ Turn</button><button id="mReset">⟲ Reset</button></div></div>
-<div class="sl"><label for="pitch">Tilt <output id="pv">0°</output></label><input type="range" id="pitch" min="-10" max="10" value="0"></div>
-<div class="sl"><label for="yaw">Turn <output id="yv">0°</output></label><input type="range" id="yaw" min="-60" max="60" value="0"></div>
+<div><h4>Motion</h4><div class="pills"><button id="mNod">↕️ Nod</button><button id="mTilt">↩️ Tilt</button><button id="mShake">↔️ Look around</button><button id="mReset">⟲ Reset</button></div></div>
+<p class="readout" id="simRead" aria-hidden="true">Turn 0° · Nod 0° · Tilt 0°</p>
 <p class="small mute" style="margin:0">While the car is moving, PALong keeps lines short and motion small. Simulation only.</p>
 </div>
 </div>
@@ -590,9 +604,13 @@ footer .mute{color:#9aa1ab}
 <div class="wrap">
 <h2 style="font-size:clamp(28px,3.4vw,40px)">Team</h2>
 <div class="team">
-<div><b>Eunjung Kim</b><span>UX Designer · Carnegie Mellon University</span><span>Master, Interaction Design</span></div>
-<div><b>Chloe Kim</b><span>UX Designer · Harvard University</span><span>Master, Design Engineering</span></div>
-<div><b>Diana Nam</b><span>Robotics Engineer · MIT</span><span>PhD, Mechanical Engineering</span></div>
+<div><b>Eunjung Kim</b><span>UX Designer · Carnegie Mellon University</span><span>Master, Interaction Design</span><p class="links"><a class="ico" href="https://www.linkedin.com/in/eunjungk" target="_blank" rel="noopener" aria-label="Eunjung Kim on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></a><a class="mail" href="mailto:eunjungk@andrew.cmu.edu">eunjungk@andrew.cmu.edu</a></p></div>
+<div><b>Chloe Kim</b><span>UX Designer · Harvard University</span><span>Master, Design Engineering</span><p class="links"><a class="ico" href="https://www.linkedin.com/in/chloeyoonyoung" target="_blank" rel="noopener" aria-label="Chloe Kim on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></a><a class="mail" href="mailto:chloe_kim@mde.harvard.edu">chloe_kim@mde.harvard.edu</a></p></div>
+<div><b>Diana Nam</b><span>Robotics Engineer · MIT</span><span>PhD, Mechanical Engineering</span><p class="links"><a class="ico" href="https://dn0908.github.io/" target="_blank" rel="noopener" aria-label="Diana Nam's website" title="Website"><svg viewBox="0 0 24 24"><use href="#i-web"/></svg></a><a class="ico" href="https://www.linkedin.com/in/dahyun-diana-nam/" target="_blank" rel="noopener" aria-label="Diana Nam on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24"><use href="#i-in"/></svg></a><a class="mail" href="mailto:diananam@mit.edu">diananam@mit.edu</a></p></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-in" viewBox="0 0 24 24"><path fill="currentColor" d="M6.2 8.6H3.4V20h2.8V8.6zM4.8 4a1.65 1.65 0 1 0 0 3.3 1.65 1.65 0 0 0 0-3.3zM20.6 13.4c0-3-1.6-4.9-4.2-4.9-1.5 0-2.5.8-2.9 1.6V8.6h-2.7V20h2.8v-5.9c0-1.5.5-2.8 2.1-2.8s1.9 1.4 1.9 2.9V20h2.8v-6.6z"/></symbol>
+<symbol id="i-web" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8.2"/><path d="M3.8 12h16.4M12 3.8c2.3 2.3 3.4 5 3.4 8.2s-1.1 5.9-3.4 8.2M12 3.8C9.7 6.1 8.6 8.8 8.6 12s1.1 5.9 3.4 8.2"/></g></symbol>
+</defs></svg>
 </div>
 </div>
 </footer>
@@ -668,41 +686,87 @@ addEventListener("scroll",onScroll,{passive:true});onScroll();
 <script>
 (()=>{const puck=document.getElementById('puck'),body=document.getElementById('bodyg');if(!puck)return;
 const face=document.getElementById('simFace'),say=document.getElementById('simSay'),ring=document.getElementById('ring'),
-P=document.getElementById('pitch'),Y=document.getElementById('yaw'),pv=document.getElementById('pv'),yv=document.getElementById('yv'),
+stage=document.getElementById('stage'),pal=document.getElementById('pal'),egg=body.querySelector('.egg'),shadow=pal.querySelector('.shadow'),
+read=document.getElementById('simRead'),hint=document.getElementById('simHint'),
 sL=document.getElementById('seatL'),sR=document.getElementById('seatR');
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-let r=0,y=0,n=0,anim=null;
-function draw(){const w=body.offsetWidth,a=y*Math.PI/180;
- body.style.transform=`rotate(${r}deg) rotateX(${n}deg)`;
- puck.style.transform=`perspective(700px) translateX(${Math.sin(a)*w*.1}px) rotateY(${y*.8}deg)`;
- P.value=Math.round(r);Y.value=Math.round(y);pv.textContent=Math.round(r)+'°';yv.textContent=Math.round(y)+'°';
- sL.classList.toggle('hot',y<-15);sR.classList.toggle('hot',y>15);}
-function go(keys){if(anim)cancelAnimationFrame(anim);if(reduce){const k=keys[keys.length-1];r=k[0];y=k[1];n=k[2];draw();return Promise.resolve();}
- return new Promise(res=>{let i=0;const step=()=>{if(i>=keys.length){anim=null;return res();}
-  const [tr,ty,tn,ms]=keys[i],r0=r,y0=y,n0=n,t0=performance.now();
-  const f=now=>{const k=Math.min(1,(now-t0)/(ms||350)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;r=r0+(tr-r0)*e;y=y0+(ty-y0)*e;n=n0+(tn-n0)*e;draw();
-   if(k<1)anim=requestAnimationFrame(f);else{i++;step();}};anim=requestAnimationFrame(f);};step();});}
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches,PERSP=1600,D2R=Math.PI/180;
+/* Each axis is a servo: a damped spring toward its target, with a speed limit.
+   r = side tilt (roll), y = turn (yaw, negative = toward the driver), n = nod (positive = dips forward). */
+const ax={r:{x:0,v:0,t:0,w:10,z:.7,max:120,lo:-12,hi:12},y:{x:0,v:0,t:0,w:11,z:.72,max:320,lo:-75,hi:75},n:{x:0,v:0,t:0,w:14,z:.6,max:200,lo:-12,hi:22}};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+let mode='idle',token=0,gaze={y:0,n:0},idleT=0,idleNext=1.5,idleGaze={y:0,n:0},last=performance.now(),clock=0,leaveTimer=null,R=0,W=0,H=0,lastRead='';
+function setT(rr,yy,nn){ax.r.t=clamp(rr,ax.r.lo,ax.r.hi);ax.y.t=clamp(yy,ax.y.lo,ax.y.hi);ax.n.t=clamp(nn,ax.n.lo,ax.n.hi);}
+function measure(){W=pal.offsetWidth;H=pal.offsetHeight;R=W*.27;
+ body.style.transformOrigin=`50% 81% ${-R}px`;
+ egg.style.transform=`translateZ(${-R}px) scale(${(PERSP+R)/PERSP})`;}
+function draw(){const breathe=(reduce||mode==='script')?0:Math.sin(clock*2*Math.PI/4.6)*.7,
+  lean=clamp(-ax.y.v*.006,-2.5,2.5),r=ax.r.x+lean,y=ax.y.x,n=ax.n.x+breathe;
+ body.style.transform=`rotateZ(${r}deg) rotateX(${-n}deg)`;
+ puck.style.transform=`translateZ(${-R}px) rotateY(${y}deg) translateZ(${R}px)`;
+ face.style.filter=`brightness(${1-.35*Math.abs(Math.sin(y*D2R))})`;
+ shadow.style.transform=`translateX(${Math.sin(r*D2R)*W*.25}px) scaleX(${1+Math.abs(n)*.004})`;
+ const t=`Turn ${Math.round(y)}° · Nod ${Math.round(ax.n.x)}° · Tilt ${Math.round(ax.r.x)}°`;if(t!==lastRead){read.textContent=t;lastRead=t;}
+ sL.classList.toggle('hot',y<-20);sR.classList.toggle('hot',y>20);}
+function tick(now){const dt=Math.min(.04,(now-last)/1000);last=now;clock+=dt;
+ if(mode==='follow')setT(0,gaze.y,gaze.n);
+ else if(mode==='idle'&&!reduce){idleT+=dt;if(idleT>idleNext){idleT=0;
+   const back=Math.abs(idleGaze.y)>1;idleGaze=back?{y:0,n:0}:{y:(Math.random()*2-1)*14,n:(Math.random()*2-1)*4};
+   idleNext=back?2.5+Math.random()*3:.9+Math.random()*1.2;}
+  setT(0,idleGaze.y,idleGaze.n);}
+ for(const a of Object.values(ax)){
+  if(reduce){a.x=a.t;a.v=0;continue;}
+  const acc=a.w*a.w*(a.t-a.x)-2*a.z*a.w*a.v;a.v=clamp(a.v+acc*dt,-a.max,a.max);a.x+=a.v*dt;}
+ draw();requestAnimationFrame(tick);}
+const wait=ms=>new Promise(res=>setTimeout(res,ms));
+/* keys: [tilt, turn, nod, hold ms]. Targets are handed to the servos one after another. */
+async function go(keys,tk=token){for(const [rr,yy,nn,ms] of keys){if(tk!==token)return false;setT(rr,yy,nn);await wait(ms||350);}return tk===token;}
+async function script(run){const tk=++token;mode='script';hint.style.opacity=0;
+ await run(tk);if(tk===token){await wait(1400);if(tk===token)mode=pointerIn?'follow':'idle';}}
 const E=[['Greeting','01'],['Listening','06'],['Answering','07'],['Attention','09'],['Drowsy','10']];
 const rings={'01':'#a9c8ff','06':'#a9c8ff','07':'#a9c8ff','09':'#ff6b72','10':'#ff6b72'};
 function setFace(k,label){face.src=`img/face-${k}.jpg`;face.alt=label+' face';ring.style.setProperty('--led',rings[k]||'#a9c8ff');
  document.querySelectorAll('#exprs button').forEach(b=>b.classList.toggle('on',b.dataset.n===k));}
 const ex=document.getElementById('exprs');
 E.forEach(([l,k])=>{const b=document.createElement('button');b.dataset.n=k;b.innerHTML=`<img src="img/face-${k}.jpg" alt="">${l}`;b.onclick=()=>setFace(k,l);ex.appendChild(b);});
-const nod=()=>go([[r,y,18,240],[r,y,-4,220],[r,y,12,200],[r,y,0,260]]),
- tilt=()=>go([[9,y,0,380],[9,y,0,500],[0,y,0,380]]),
- shake=()=>go([[r,-22,0,220],[r,22,0,280],[r,-12,0,220],[r,0,0,220]]);
+/* Gestures keep the current turn, so a nod happens toward whoever PALong is facing. */
+const nodK=y=>[[0,y,14,170],[0,y,-3,170],[0,y,9,160],[0,y,0,300]],
+ nod=tk=>go(nodK(ax.y.t),tk),
+ tilt=tk=>{const y=ax.y.t;return go([[9,y,3,450],[9,y,3,700],[0,y,0,450]],tk);},
+ look=tk=>go([[0,-50,2,800],[0,-50,2,450],[0,50,2,1100],[0,50,2,450],[0,0,0,700]],tk);
 const S=[
- ['Start of trip','Turns to the driver + nod','01',"Good morning! Your usual route is ready.",async()=>{await go([[0,-35,0,500]]);await nod();}],
- ['Cut-in, hard brake','Red light + one quick turn','09',"Watch the car ahead.",async()=>{await go([[0,-30,0,300]]);await go([[0,-48,0,160],[0,-14,0,200],[0,-30,0,200]]);}],
- ['Drowsy driver','Turns to the driver, tilts gently','10',"Shall we stop for a break?",async()=>{await go([[0,-40,0,600],[-8,-40,0,500],[-8,-40,0,700],[0,-40,0,400]]);}],
- ['Passenger present','Turns to show who it is talking to','07',"Hi Anna! We'll be there in ten minutes.",async()=>{await go([[0,45,0,700]]);await go([[0,45,14,200],[0,45,0,220]]);}]];
-const sc=document.getElementById('scns');
+ ['Start of trip','Turns to the driver + nod','01',"Good morning! Your usual route is ready.",async tk=>{await go([[0,-38,0,650]],tk)&&await go(nodK(-38),tk);}],
+ ['Cut-in, hard brake','Red light + one quick turn','09',"Watch the car ahead.",async tk=>{await go([[0,-30,0,450],[0,-55,-2,180],[0,-30,0,500]],tk);}],
+ ['Drowsy driver','Turns to the driver, tilts gently','10',"Shall we stop for a break?",async tk=>{await go([[0,-40,0,750],[-8,-40,4,900],[-8,-40,4,800],[0,-40,0,600]],tk);}],
+ ['Passenger present','Turns to show who it is talking to','07',"Hi Anna! We'll be there in ten minutes.",async tk=>{await go([[0,48,0,850]],tk)&&await go([[0,48,12,200],[0,48,0,350]],tk);}]];
+const sc=document.getElementById('scns'),clearOn=()=>sc.querySelectorAll('button').forEach(x=>x.classList.remove('on'));
 S.forEach(([t,d,k,line,run])=>{const b=document.createElement('button');b.innerHTML=`<i>▶</i><span><b>${t}</b><small>${d}</small></span>`;
- b.onclick=async()=>{sc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));setFace(k,t);say.textContent=line;await run();};sc.appendChild(b);});
-document.getElementById('mNod').onclick=nod;document.getElementById('mTilt').onclick=tilt;document.getElementById('mShake').onclick=shake;
-document.getElementById('mReset').onclick=()=>{setFace('01','Greeting');go([[0,0,0,400]]);};
-P.oninput=()=>{if(anim)cancelAnimationFrame(anim);r=+P.value;draw();};Y.oninput=()=>{if(anim)cancelAnimationFrame(anim);y=+Y.value;draw();};
-setFace('01','Greeting');draw();})();
+ b.onclick=()=>{clearOn();b.classList.add('on');setFace(k,t);say.textContent=line;script(run);};sc.appendChild(b);});
+document.getElementById('mNod').onclick=()=>script(nod);document.getElementById('mTilt').onclick=()=>script(tilt);document.getElementById('mShake').onclick=()=>script(look);
+document.getElementById('mReset').onclick=()=>{clearOn();setFace('01','Greeting');say.textContent="On the dashboard: short lines, small motions, and it turns to whoever it's talking to.";script(tk=>go([[0,0,0,600]],tk));};
+/* Seats: turn to whoever you pick. */
+sL.onclick=e=>{e.stopPropagation();clearOn();setFace('01','Greeting');say.textContent="Eyes on the road. I'll keep it short.";script(tk=>go([[0,-55,0,900],[0,-55,6,250],[0,-55,0,1500]],tk));};
+sR.onclick=e=>{e.stopPropagation();clearOn();setFace('07','Answering');say.textContent="Hi Anna! We'll be there in ten minutes.";script(tk=>go([[0,55,0,900],[0,55,10,220],[0,55,0,1500]],tk));};
+/* Tap the robot: it looks at you and nods hello. */
+const hi=()=>{clearOn();setFace('07','Answering');say.textContent="Hi! I'm PALong, your pal along the way.";script(async tk=>{await go([[0,0,-4,500]],tk)&&await go(nodK(0),tk);});};
+pal.addEventListener('click',hi);
+/* Follow the pointer: turn toward it, nod up or down to meet it. */
+let pointerIn=false;
+function aim(e){const b=pal.getBoundingClientRect(),hx=b.left+b.width/2,hy=b.top+b.height*.23;
+ gaze.y=clamp(Math.atan2(e.clientX-hx,b.width*.6)/D2R,-70,70);gaze.n=clamp(Math.atan2(e.clientY-hy,b.width*1.1)/D2R,-10,18);}
+stage.addEventListener('pointermove',e=>{if(e.pointerType==='touch'&&!e.isPrimary)return;aim(e);pointerIn=true;clearTimeout(leaveTimer);hint.style.opacity=0;if(mode!=='script')mode='follow';});
+stage.addEventListener('pointerdown',e=>{aim(e);pointerIn=true;clearTimeout(leaveTimer);if(mode!=='script')mode='follow';});
+const leave=ms=>{clearTimeout(leaveTimer);leaveTimer=setTimeout(()=>{pointerIn=false;if(mode==='follow'){mode='idle';idleGaze={y:0,n:0};idleT=0;}},ms);};
+stage.addEventListener('pointerleave',()=>leave(500));
+stage.addEventListener('pointerup',e=>{if(e.pointerType!=='mouse')leave(1400);});
+stage.addEventListener('pointercancel',()=>leave(800));
+/* Keyboard: arrows turn and nod, Enter nods. */
+stage.addEventListener('keydown',e=>{const k=e.key;if(!['ArrowLeft','ArrowRight','ArrowUp','ArrowDown','Enter',' '].includes(k)||e.target!==stage)return;e.preventDefault();
+ if(k==='Enter'||k===' '){script(nod);return;}
+ token++;mode='keys';gaze.y=clamp(ax.y.t+(k==='ArrowLeft'?-10:k==='ArrowRight'?10:0),-70,70);
+ gaze.n=clamp(ax.n.t+(k==='ArrowDown'?4:k==='ArrowUp'?-4:0),-10,18);setT(0,gaze.y,gaze.n);hint.style.opacity=0;});
+stage.addEventListener('blur',()=>{if(mode==='keys')mode='idle';});
+addEventListener('resize',measure);
+setFace('01','Greeting');measure();draw();requestAnimationFrame(t=>{last=t;tick(t);});})();
 </script>
 <script>(()=>{const b=document.getElementById("toTop");const f=()=>b.classList.toggle("show",scrollY>600);addEventListener("scroll",f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});})();</script>
 </body>
