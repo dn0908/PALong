@@ -1,44 +1,27 @@
-# [NAME] — Mobility changes. Independence continues.
+# PALong — Project Case Study
 
-Homepage for a portable companion robot that helps older adults drive safely, practice new ways to get around, and stay independent after driving cessation.
+Case-study page for PALong, a portable companion robot that helps older adults drive safely, practice new ways to get around, and stay independent after driving cessation.
 Made for the **Human-Centered Robotics for Longevity** challenge.
 
-It's a static site (plain HTML/CSS/JS), so there's no build step.
+It's a static site (one HTML file plus images), so there's no build step.
 
 ## Publish on GitHub Pages
-1. Create a repository, for example `robot-site`.
-2. Upload everything in this folder (`index.html`, `assets/`, `.nojekyll`, `README.md`) to the root of the repo.
-3. Go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then pick `main` and `/ (root)`.
-4. After a minute or so the site is live at `https://<your-username>.github.io/robot-site/`.
-
-## Change the name, images or 3D model
-Everything you'd normally change lives in **`assets/js/config.js`**:
-
-| Setting | What it does |
-|---|---|
-| `robotName` | Replaces every `[NAME]` on the page |
-| `heroImage` | Shows an image of your robot in the hero instead of the SVG robot |
-| `modelUrl` | Loads your `.glb` model in the 3D scroll section. Name the head node `Head` so it can nod and turn, and name the screen mesh `Face` or `Screen` so the animated expressions appear on it |
-| `storyImages` | 8 storyboard scenes (default: `assets/images/story/panel-1…8.jpg`) |
-| `explodedImage` | Exploded-view image for the Design section |
-| `repoUrl`, `contactEmail` | Links |
-
-If you replace `exploded-view.jpg`, update the numbered hotspot positions (`PARTS` in `assets/js/main.js`, given in % of the image).
+1. Push `index.html`, `img/`, `.nojekyll` and `README.md` to the root of the repo.
+2. Go to **Settings → Pages → Build and deployment**, choose **Deploy from a branch**, then pick `main` and `/ (root)`.
+3. After a minute or so the site is live at `https://<your-username>.github.io/<repo-name>/`.
 
 ## Files
 ```
-index.html
-assets/css/style.css
-assets/js/config.js     ← edit me
-assets/js/robot.js      ← 2D SVG robot (hero, simulator, fallback)
-assets/js/robot3d.js    ← 3D scroll scene (Three.js from the jsDelivr CDN)
-assets/js/pov.js        ← first-person outing view (recipe section)
-assets/js/main.js       ← interactions
-assets/js/features.js   ← problem charts, animated storyboard, software architecture
-assets/images/          ← temporary concept art
+index.html   ← the whole page: markup, styles and scripts are inline
+img/         ← renders, expression faces, storyboard frames, photos
 ```
 
+## Editing
+- Text, styles and interactions are all in `index.html`.
+- Expression faces are `img/face-01.jpg` … `face-12.jpg`.
+- Storyboard frames are `img/s1-1…8.jpg`, `img/s2-1…8.jpg` and `img/s3-1…2.jpg`, one set per scenario.
+- The font (Roboto) loads from Google Fonts; everything else is local.
+
 ## Notes
-- Accessibility: the page supports keyboard navigation, has a larger-text toggle (A+) and reduced-motion support, and shows captions for everything the robot "says".
-- If the 3D library can't load, the 2D robot is shown instead.
+- The page follows the system light/dark setting.
 - All web demos are simulations. They don't provide real navigation or vehicle-safety functions.

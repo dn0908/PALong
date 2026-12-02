@@ -1,658 +1,707 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>[NAME] — Mobility changes. Independence continues.</title>
-  <meta name="description" content="A portable companion robot that helps older adults drive safely, learn new ways to get around, and stay independent after they stop driving." />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=JetBrains+Mono:wght@400;600&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/css/style.css" />
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='4' y='10' width='56' height='44' rx='18' fill='%23141c2b'/%3E%3Cpath d='M18 34q6-9 12 0M34 34q6-9 12 0' stroke='%237fd8ff' stroke-width='5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E" />
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PALong — Project Case Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, warm design case study; plain sentences, real numbers, no hype.
+   IDEA: the page behaves like the robot itself: a white shell, a dark display that changes face, a soft blue ear.
+   PICTURE: the robot large in the first screen, with a live display that cycles through its real expression set.
+   COLOUR and TYPE: white shell, display black #0f1114, charcoal #2b2f36 as the one accent on white and light grey; product colours stay in the renders and faces; Roboto throughout.
+   LAYOUT: case-study rhythm (hero, meta, numbered chapters), one wide image or working widget per chapter, 1200px column. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e1013);--ink:light-dark(#14161a,#eef0f3);--mute:light-dark(#5b616a,#a3a9b2);
+  --line:light-dark(#e5e7ea,#2a2d33);--field:light-dark(#f4f5f7,#16181c);--card:light-dark(#f4f5f7,#1a1c20);
+  --blue:light-dark(#2b2f36,#c9ccd1);--blue-ink:light-dark(#6b717a,#a3a9b2);--disp:#0f1114;--mint:#5cc6a4;--red:#d9363e}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Roboto,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+b,strong{font-weight:600}
+a{color:var(--blue-ink)}
+.wrap{max-width:1200px;margin:0 auto;padding:0 max(5vw,18px)}
+.band{padding:clamp(56px,8vw,120px) 0}
+h1,h2,h3{margin:0;line-height:1.08;text-wrap:balance;letter-spacing:-.02em}
+h1{font-size:clamp(52px,9vw,112px);font-weight:700;letter-spacing:-.045em}
+h2{font-size:clamp(28px,3.4vw,40px);font-weight:600}
+h3{font-size:clamp(20px,2vw,24px);font-weight:600;line-height:1.25}
+p{margin:0 0 1em;max-width:68ch}
+.lead{font-size:clamp(18px,1.8vw,21px);line-height:1.55}
+.mute{color:var(--mute)}.small{font-size:14px}
+.plate{background:#fff;border-radius:20px;overflow:hidden}
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:20px;height:60px}
+nav b{font-weight:700;letter-spacing:-.02em;margin-right:auto}
+.links{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+.links a{color:var(--mute);text-decoration:none;font-size:14px;font-weight:500;padding:8px 10px;border-radius:99px;white-space:nowrap}
+.links a.on{color:var(--ink);background:var(--card)}
+#prog{position:absolute;left:0;bottom:-1px;height:2px;background:var(--blue);width:0}
+@media(max-width:820px){.links{display:none}}
+/* hero */
+.hero{background:var(--field);padding:clamp(40px,6vw,80px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:end}
+.tag{display:inline-block;font-size:14px;font-weight:500;color:var(--blue-ink);margin-bottom:18px}
+.hero h1+p{margin-top:12px;margin-bottom:0}
+.stage{position:relative;justify-self:center;width:min(440px,100%);padding-bottom:28px}
+.stage .plate{border-radius:28px 28px 0 0;padding:28px 28px 0;box-shadow:0 30px 60px -30px rgba(30,60,120,.35)}
+.live{position:absolute;right:-6%;top:12%;width:44%;background:var(--bg);border-radius:18px;padding:10px;box-shadow:0 20px 40px -18px rgba(20,30,60,.45)}
+.live img{border-radius:12px;aspect-ratio:380/300;object-fit:cover;transition:opacity .35s}
+.live p{font-size:13px;font-weight:500;margin:8px 4px 2px;min-height:2.6em;line-height:1.3}
+.live span{display:block;font-size:12px;color:var(--mute);margin:0 4px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr}.live{right:0}}
+.meta{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:36px 0 40px;border-bottom:1px solid var(--line)}
+.meta dt{font-size:13px;color:var(--mute);font-weight:500;margin-bottom:4px}.meta dd{margin:0;font-weight:500;font-size:15px;line-height:1.45}
+@media(max-width:760px){.meta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* chapter heads */
+.chap{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;margin-bottom:clamp(32px,4vw,56px)}
+.chap{grid-template-columns:minmax(0,1fr);gap:8px}
+.chap .n{font-size:15px;font-weight:600;color:var(--blue-ink);padding-top:0}
+.chap p{margin-top:8px}
+@media(max-width:700px){.chap{grid-template-columns:1fr;gap:6px}}
+.quote{font-size:clamp(26px,3.6vw,42px);font-weight:500;line-height:1.25;letter-spacing:-.02em;max-width:24ch;margin:0}
+.quote+p{margin-top:20px}
+/* grids & cards */
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.g4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.g3,.g4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.g2,.g3,.g4{grid-template-columns:1fr}}
+.card{background:var(--card);border-radius:20px;padding:clamp(20px,2.4vw,28px)}
+.card h3{margin-bottom:10px;font-size:clamp(17px,1.6vw,20px);line-height:1.3}.card p{margin:0;color:var(--mute);font-size:15.5px}
+.big{font-size:clamp(30px,3.4vw,42px);font-weight:600;letter-spacing:-.04em;line-height:1}
+.src{font-size:13px;color:var(--mute);margin-top:14px}
+.bars{display:grid;gap:9px;margin-top:16px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.2em;gap:10px;align-items:center;font-size:14px}
+.bar i{display:block;height:10px;border-radius:9px;background:var(--line)}
+.bar i b{display:block;height:100%;border-radius:9px;background:var(--blue);width:0;transition:width 1s cubic-bezier(.2,.7,.2,1)}
+.bar em{font-style:normal;font-weight:600;text-align:right;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.chips span{font-size:14px;padding:6px 12px;border-radius:99px;background:var(--bg);border:1px solid var(--line)}
+.ask{background:var(--disp);color:#f2f4f7;border-radius:28px;padding:clamp(28px,5vw,64px);margin-top:clamp(40px,5vw,64px)}
+.ask small{color:#9aa1ab;font-weight:600;font-size:14px}
+.ask p{font-size:clamp(20px,2.4vw,30px);font-weight:500;line-height:1.25;letter-spacing:-.02em;margin:12px 0 0;max-width:30ch}
+.find{display:grid;grid-template-columns:48px minmax(0,1fr);gap:16px;padding:24px 0;border-top:1px solid var(--line)}
+.find .k{width:40px;height:40px;border-radius:12px;background:var(--disp);color:#fff;display:grid;place-items:center;font-weight:600}
+.find h3{margin-bottom:6px}.find p{margin:0;color:var(--mute)}
+.find .so{margin-top:8px;color:var(--ink);font-weight:500;font-size:15px}
+/* tabs */
+.seg{display:inline-flex;background:var(--card);border-radius:99px;padding:4px;gap:4px;flex-wrap:wrap}
+.seg button{font:inherit;font-size:15px;font-weight:500;border:0;border-radius:99px;padding:10px 18px;min-height:44px;background:none;color:var(--mute);cursor:pointer}
+.seg button[aria-selected=true]{background:var(--bg);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08)}
+button:focus-visible,a:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.dock{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);align-items:center;margin-top:24px}
+.dock .plate{aspect-ratio:4/3;display:grid;place-items:center;padding:16px}
+.dock .plate img{max-height:100%;object-fit:contain}
+@media(max-width:760px){.dock{grid-template-columns:1fr}}
+.note{border-left:3px solid var(--line);padding:4px 0 4px 16px;color:var(--mute);font-size:15px;margin-top:20px}
+/* expression explorer */
+.ex{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(20px,3vw,40px);margin-top:28px}
+.states{display:grid;gap:4px;align-content:start;max-height:640px;overflow:auto;padding-right:4px}
+.states button{font:inherit;text-align:left;border:0;background:none;border-radius:14px;padding:10px 14px;min-height:44px;cursor:pointer;color:var(--ink);display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:6px;align-items:baseline}
+.states button small{color:var(--mute);font-size:12.5px;font-weight:500}
+.states button span{font-weight:500;font-size:15px}
+.states button[aria-selected=true]{background:var(--card)}
+.view{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;align-items:center}
+.view .plate{padding:18px}
+.view img{border-radius:12px;width:100%}
+.say{font-size:clamp(20px,2vw,24px);font-weight:600;letter-spacing:-.02em;line-height:1.2;margin:14px 0 18px}
+.spec{display:grid;gap:12px;margin:0}
+.spec div{display:grid;grid-template-columns:6em minmax(0,1fr);gap:10px;font-size:15px}
+.spec dt{color:var(--mute);font-weight:500}.spec dd{margin:0}
+.led{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;vertical-align:middle}
+@media(max-width:860px){.ex{grid-template-columns:1fr}.states{grid-auto-flow:column;grid-auto-columns:max-content;max-height:none;overflow-x:auto;padding-bottom:6px}.states button{grid-template-columns:1fr}}
+@media(max-width:560px){.view{grid-template-columns:1fr}}
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.move{background:var(--card);border-radius:20px;padding:22px;display:grid;grid-template-columns:84px minmax(0,1fr);gap:16px;align-items:center}
+.move .face{width:84px;height:84px;border-radius:20px;overflow:hidden;background:#000}
+.move .face img{width:100%;height:100%;object-fit:cover}
+.move h3{font-size:17px;margin-bottom:4px}.move p{margin:0;font-size:14px;color:var(--mute)}
+@media(max-width:860px){.moves{grid-template-columns:1fr}}
+.m-greet{animation:greet 2.6s ease-in-out infinite}.m-nod{animation:nod 2.2s ease-in-out infinite}.m-shake{animation:shake 2.4s ease-in-out infinite}
+@keyframes greet{0%,100%{transform:rotate(0)}20%{transform:rotate(-10deg)}45%{transform:rotate(10deg)}65%{transform:rotate(0)}}
+@keyframes nod{0%,100%{transform:translateY(0)}25%{transform:translateY(6px)}45%{transform:translateY(0)}60%{transform:translateY(5px)}75%{transform:translateY(0)}}
+@keyframes shake{0%,60%,100%{transform:translateX(0)}10%{transform:translateX(-7px)}25%{transform:translateX(7px)}40%{transform:translateX(-4px)}}
+/* tech */
+.tech{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px;margin-top:8px}
+.tech .plate{cursor:zoom-in}
+@media(max-width:860px){.tech{grid-template-columns:1fr}}
+.side{display:grid;gap:20px}
+.mods{margin-top:20px}
+.mods .card h3{font-size:18px}.mods ul{margin:8px 0 0;padding-left:18px;color:var(--mute);font-size:14.5px}
+.bom{margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media(max-width:760px){.bom{grid-template-columns:1fr}}
+.stack{display:flex;height:16px;border-radius:99px;overflow:hidden;margin:18px 0 14px;gap:2px}
+.stack i:nth-child(1){background:var(--blue)}.stack i:nth-child(2){background:#6b717a}.stack i:nth-child(3){background:#c4c8ce}.stack i:nth-child(4){background:#9aa1ab}
+.legend{display:grid;gap:8px;font-size:14.5px}
+.legend div{display:grid;grid-template-columns:14px minmax(0,1fr) auto;gap:10px;align-items:center}
+.legend b{font-weight:600;white-space:nowrap}
+.legend i{width:10px;height:10px;border-radius:3px}
+.price{display:grid;gap:14px}
+.price div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:12px;font-size:15px}
+.price b{white-space:nowrap;font-size:16px}
+/* scenario */
+.rail{display:flex;gap:0;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 0 8px}
+.rail::-webkit-scrollbar{display:none}
+.slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always;margin:0}
+.slide .plate{border-radius:20px;background:#fff}
+.slide .plate img{display:block;width:100%;height:auto}
+.slide figcaption{padding:16px 4px 0}
+.slide b{display:block;font-size:17px;margin-bottom:4px}
+.slide span{color:var(--mute);font-size:15.5px}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:20px}
+.ctl button{font:inherit;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer;font-size:18px}
+.ctl output{font-weight:600;min-width:4.5em}
+.dots{display:flex;gap:6px;flex-wrap:wrap}
+.dots button{width:8px;height:8px;border-radius:9px;border:0;padding:0;background:var(--line);cursor:pointer}
+.dots button.on{width:22px;background:var(--blue)}
+
+/* research visuals */
+.vhead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:8px}
+.emo{font-size:30px;line-height:1;flex:none}
+.waffle{display:grid;grid-template-columns:repeat(20,1fr);gap:4px;margin-top:14px}
+.waffle i{aspect-ratio:1;border-radius:50%;background:var(--line)}.waffle i.on{background:var(--blue)}
+.cols{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;gap:10px;height:170px;margin:14px 0 4px}
+.cols>div:not(.drop){display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;gap:6px}
+.cols b{font-size:22px;font-weight:700;letter-spacing:-.03em}
+.cols i{display:block;width:62%;height:calc(var(--h) * .9);background:var(--blue);border-radius:10px 10px 4px 4px}
+.cols i.lo{background:#b9bec6}
+.cols span{font-size:13px;color:var(--mute);font-weight:500;text-align:center}
+.cols .drop{align-self:center;font-size:13px;font-weight:600;color:var(--red);padding-bottom:40px}
+.donut{--p:50;width:150px;aspect-ratio:1;border-radius:50%;margin:0 auto 16px;background:conic-gradient(var(--blue) calc(var(--p)*1%),var(--line) 0);display:grid;place-items:center}
+.donut>div{width:70%;aspect-ratio:1;border-radius:50%;background:var(--bg);display:grid;place-content:center;text-align:center}
+.donut b{font-size:26px;font-weight:700;letter-spacing:-.03em;line-height:1}.donut span{font-size:12.5px;color:var(--mute);font-weight:500;margin-top:4px}
+.stopcard{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:28px;align-items:center}
+.stopcard .bar{grid-template-columns:8.5em minmax(0,1fr) 3.4em}
+@media(max-width:700px){.stopcard{grid-template-columns:1fr}}
+/* 4-4 neck simulator */
+.sim{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;margin-top:24px}
+.stage{position:relative;background:#fcfcfc;border-radius:24px;min-height:440px;overflow:hidden;display:grid;place-items:center;padding:30px 20px 100px}
+.stage .seat{position:absolute;top:18px;font-size:12px;font-weight:600;letter-spacing:.06em;color:var(--mute);border:1px dashed #c4c8ce;border-radius:8px;padding:4px 9px;transition:.3s}
+.stage .seat.l{left:18px}.stage .seat.r{right:18px}.stage .seat.hot{color:var(--ink);border-color:var(--ink);border-style:solid}
+.pal{position:relative;width:430px;max-width:84vw;aspect-ratio:940/1000;perspective:800px}
+.pal .base,.pal .egg{position:absolute;inset:0;width:100%;height:100%}
+.pal .bodyg{position:absolute;inset:0;transform-origin:50% 81%}
+.pal .led{--led:#a9c8ff;position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.led path{fill:none}.led use{fill:none;stroke-linecap:round;transition:stroke .3s}
+.led .glow{stroke:var(--led);stroke-width:12;opacity:.55;filter:url(#ledGlow)}
+.led .core{stroke:var(--led);stroke-width:3.5}
+.led .glow{animation:ledbreath 3s ease-in-out infinite}
+@keyframes ledbreath{50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.led .glow{animation:none}}
+.puck{position:absolute;z-index:1;left:50%;top:7.6%;width:31.6%;aspect-ratio:1;transform-origin:50% 60%;margin-left:-15.8%;background:#fff;border-radius:22%;padding:3.2%;box-shadow:0 6px 14px -6px rgba(0,0,0,.35),inset 0 -2px 0 #e3e5e8;transform-style:preserve-3d}
+.puck img{display:block;width:100%;height:100%;border-radius:18%;object-fit:cover;background:#000}
+.stage .bub{position:absolute;left:20px;right:20px;bottom:20px;background:var(--bg);border-radius:16px;padding:12px 16px;font-size:15px;box-shadow:0 8px 24px -14px rgba(0,0,0,.3)}
+.stage .bub small{display:block;font-size:12px;font-weight:600;color:var(--mute);margin-bottom:2px}
+.panel{background:var(--card);border-radius:24px;padding:clamp(18px,2.4vw,28px);display:grid;gap:18px;align-content:start}
+.panel h4{margin:0 0 8px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.scns{display:grid;gap:8px}
+.scns button,.pills button{font:inherit;cursor:pointer;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:14px}
+.scns button{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;align-items:center;text-align:left;padding:10px 12px;min-height:44px}
+.scns button i{font-style:normal;width:28px;height:28px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-size:11px}
+.scns b{font-size:15px;display:block}.scns small{color:var(--mute);font-size:13px}
+.scns button.on,.pills button.on{border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.pills{display:flex;flex-wrap:wrap;gap:8px}.pills button{border-radius:99px;padding:8px 14px;min-height:40px;font-size:14.5px;font-weight:500;display:flex;align-items:center;gap:6px}
+.pills img{width:22px;height:22px;border-radius:6px}
+.sl{display:grid;gap:6px}.sl label{display:flex;justify-content:space-between;font-size:14px;font-weight:500}.sl output{font-variant-numeric:tabular-nums;color:var(--mute)}
+.sl input{width:100%;accent-color:var(--ink)}
+@media(max-width:860px){.sim{grid-template-columns:1fr}}
+.pmapimg{display:block;width:100%;height:auto;margin-top:18px;border-radius:16px}
+#toTop{position:fixed;right:24px;bottom:24px;z-index:30;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);font:600 20px/1 Roboto,sans-serif;cursor:pointer;box-shadow:0 8px 24px -10px rgba(0,0,0,.3);opacity:0;transform:translateY(12px);pointer-events:none;transition:opacity .25s,transform .25s}
+#toTop.show{opacity:1;transform:none;pointer-events:auto}
+#toTop:hover{background:var(--card)}
+/* impact */
+.imp .card{--pd:clamp(20px,2.4vw,28px);overflow:hidden}.imp .impimg{display:block;width:calc(100% + 2*var(--pd));max-width:none;margin:calc(-1*var(--pd)) calc(-1*var(--pd)) 20px;aspect-ratio:16/10;object-fit:cover;background:#fff;border-bottom:1px solid #eee}
+.ba{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px}
+.ba .card b{display:block;font-size:14px;color:var(--mute);margin-bottom:6px}
+.ba .arr{font-size:28px;color:var(--blue-ink)}
+@media(max-width:700px){.ba{grid-template-columns:1fr}.ba .arr{transform:rotate(90deg);justify-self:center}}
+.imp .k{font-size:14px;font-weight:600;color:var(--blue-ink);margin-bottom:10px}
+.next li{margin-bottom:6px}
+footer{background:var(--disp);color:#e9ecf0;padding:56px 0 40px}
+footer .mute{color:#9aa1ab}
+.team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin:28px 0 40px}
+.team b{display:block}.team span{display:block;font-size:14px;color:#9aa1ab}
+@media(max-width:700px){.team{grid-template-columns:1fr}}
+
+.hero{background:var(--field)}.hero .wrap{align-items:center}
+.htxt{padding-bottom:clamp(24px,4vw,56px)}
+.stage{position:relative;width:min(560px,100%);justify-self:center}
+.stage>img{width:100%;border-radius:28px}
+.stage .live{top:auto;bottom:6%;right:-5%;width:36%}
+@media(max-width:760px){.stage .live{right:-2%;width:40%}}
+.hero .tag{color:var(--blue-ink)}
+.ico{font-size:26px;line-height:1;margin-bottom:12px}
+.card .big+h3{margin-top:10px;font-weight:500}
+.find{grid-template-columns:72px minmax(0,1fr)}
+.find .face,.imp .face{width:64px;height:64px;border-radius:16px;object-fit:cover;object-position:50% 40%;background:#fff}
+.imp .face{margin-bottom:14px}
+.wide{margin:0;border-radius:24px;overflow:hidden;background:#f4f5f7}
+.trio{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-size:14px;font-weight:500;color:#5b616a;padding:0 0 18px}
+.photo{border-radius:20px;overflow:hidden;aspect-ratio:16/9;background:#e7e8eb}
+.photo img{width:100%;height:100%;object-fit:cover}
+.photo.tall{aspect-ratio:3/4;cursor:zoom-in}
+.tech{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);align-items:start}
+.parts{display:grid;gap:12px}
+.part{display:grid;grid-template-columns:44px minmax(0,1fr);gap:14px;align-items:center;background:var(--bg);border-radius:16px;padding:14px 16px}
+.part>span{font-size:24px;text-align:center}.part b{display:block}.part p{margin:2px 0 0;color:var(--mute);font-size:14.5px}
+
+.hero .wrap{display:block}.htxt{max-width:760px;padding-bottom:20px}.hero .tag{margin-bottom:10px}
+.hgif{border-radius:24px 24px 0 0;overflow:hidden;box-shadow:0 30px 60px -30px rgba(60,40,20,.35)}.hgif img{width:100%}
+.pmap{position:relative;aspect-ratio:16/9;min-height:420px;margin-top:20px;background:var(--card);border-radius:18px;overflow:hidden}
+.axis-x{position:absolute;left:0;right:0;top:50%;height:1px;background:var(--mute);opacity:.3}
+.axis-y{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--mute);opacity:.3}
+.opp{position:absolute;left:68%;top:0;right:0;bottom:50%;background:color-mix(in srgb,var(--ink) 4%,transparent);border:2px dashed #9aa1ab;border-radius:0 18px 0 0}
+.opp span{position:absolute;right:14px;top:12px;font-size:13px;font-weight:600;color:var(--blue-ink)}
+.al{position:absolute;font-size:12.5px;font-weight:500;color:var(--mute);white-space:nowrap;background:var(--card);padding:3px 8px;border-radius:99px;line-height:1.3;z-index:1}
+.al-t,.al-b{left:50%;transform:translateX(-50%)}.al-t{top:12px}.al-b{bottom:12px}
+.al-l,.al-r{top:50%;transform:translateY(-50%)}.al-l{left:12px}.al-r{right:12px}
+.pt{position:absolute;transform:translate(-50%,-50%);display:grid;justify-items:center;text-align:center;gap:2px;width:max-content;max-width:30%;z-index:2}
+.pt img{height:64px;width:auto;margin-bottom:6px}
+.pt b{font-size:14.5px;line-height:1.3}.pt small{font-size:12.5px;color:var(--mute);line-height:1.35}
+.pt.me img{height:96px}.pt.me b{font-size:17px}
+.pt.sm img{height:40px;margin-bottom:2px}.pt.sm b{font-size:13px;font-weight:500}
+.pin{position:absolute;transform:translate(-8px,-8px);display:flex;align-items:center;gap:8px;white-space:nowrap;z-index:2}
+.pin i{width:16px;height:16px;border-radius:50%;background:#9aa1ab;border:3px solid var(--card);flex:none}
+.pin b{font-size:14px;font-weight:500}
+.pin.r{flex-direction:row-reverse;transform:translate(calc(-100% + 8px),-8px)}
+.pin.me{transform:translate(-13px,-13px)}.pin.me i{width:30px;height:30px;background:var(--disp);border:4px solid var(--bg);box-shadow:0 0 0 8px rgba(20,22,26,.10),0 0 0 18px rgba(20,22,26,.05)}.pin.me b{font-size:22px;font-weight:700}.pin.me.r{transform:translate(calc(-100% + 15px),-15px)}
+.legend2{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;font-size:13.5px;color:var(--mute)}.legend2 span{display:inline-flex;align-items:center;gap:6px}.legend2 img{height:24px;width:auto}
+@media(max-width:640px){.pmap{aspect-ratio:auto;height:460px}.pt{max-width:42%}.pt small{display:none}.pt img{height:44px}.pt.me img{height:64px}.al{font-size:11px;padding:2px 6px}.pt b{font-size:12.5px}.pt img{height:36px;margin-bottom:2px}.pt.sm img{display:none}.pt.sm b{font-size:11px}.pin b{font-size:11.5px}.pin{gap:5px}.pin i{width:12px;height:12px;border-width:2px}.pin.me b{font-size:15px}.al .lg{display:none}.pin.me b{font-size:16px}.pin.me.r{flex-direction:column;transform:translate(-50%,-15px);gap:4px}.mc{top:56%!important}.opp span{top:auto;bottom:8px;right:8px;font-size:11px}}
+.view{grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,3.5vw,44px);align-items:start}
+.scr{background:#fff;border-radius:22px;padding:18px 18px 14px}
+.scr img{border-radius:16px;width:100%;aspect-ratio:1}
+.scr i{display:block;height:6px;border-radius:9px;margin:12px 22% 0;transition:background .3s}
+.eb{display:flex;justify-content:space-between;color:var(--blue-ink);font-weight:600;font-size:13.5px}
+.vt .say{margin:8px 0 20px}
+.spec{gap:0}.spec div{grid-template-columns:8.5em minmax(0,1fr);padding:12px 0;border-top:1px solid var(--line)}
+.vnav{display:flex;gap:8px;margin-top:18px}
+.vnav button{font:inherit;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+@media(max-width:560px){.view{grid-template-columns:1fr}.scr{max-width:240px}}
+.num{width:40px;height:40px;border-radius:12px;background:var(--disp);color:#fff;display:grid;place-items:center;font-weight:700;margin-bottom:16px}
+.bf{margin:14px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 12px;font-size:15px}
+.bf dt{font-weight:600;font-size:13px;padding-top:2px;color:var(--mute)}.bf dt:nth-of-type(2){color:var(--blue-ink)}.bf dd{margin:0}
+.sub{font-size:clamp(20px,2vw,24px);margin:56px 0 18px}.sub:first-of-type{margin-top:0}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:start;gap:10px}.pair .big{font-size:clamp(38px,4.2vw,54px)}.pair>div{display:grid;gap:6px}.pair span{font-size:14px;color:var(--mute);max-width:12em;line-height:1.35}.pair .arrow{font-size:26px;color:var(--mute);padding-top:12px}
+.pair+h3{margin-top:14px}
+.card .so{color:var(--ink);font-weight:500;margin-top:10px}
+.voices{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:20px}
+.voices blockquote{margin:0}.voices p,.voices .vq{font-size:17px;font-weight:500;line-height:1.4;color:var(--ink);margin:0 0 12px}
+.voices cite{font-style:normal;font-size:13px;color:var(--mute);display:block}
+.persona{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;margin-top:40px}
+@media(max-width:860px){.voices{grid-template-columns:1fr}.persona{grid-template-columns:1fr}}
+.forms{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}.forms figure{margin:0;background:#fff;border-radius:24px;overflow:hidden}.forms figcaption{text-align:center;font-size:14px;font-weight:500;color:#5b616a;padding:0 0 16px}
+@media(max-width:700px){.forms{grid-template-columns:1fr}}
+.sc-sum{margin:16px 0 18px;font-weight:500}
+.photo.tall{aspect-ratio:auto;background:#fff}.photo.tall img{object-fit:contain}
+.bgsec{background:var(--bg)}
+.bg-hero{position:relative;height:clamp(420px,62vh,620px);overflow:hidden}.bg-hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.bg-over{position:absolute;inset:0;display:flex;align-items:flex-end;background:linear-gradient(180deg,rgba(0,0,0,0) 30%,rgba(0,0,0,.62));padding-bottom:clamp(20px,2.5vw,32px)}
+.bg-over .wrap{width:100%}.bg-over h2{color:#fff;max-width:18ch;margin:10px 0 14px;font-size:clamp(30px,4vw,48px)}.bg-over .lead{color:rgba(255,255,255,.9);max-width:46ch;margin:0}
+.voices{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)!important}.vcol{display:grid;gap:20px}
+.vph{margin:0;position:relative;border-radius:20px;overflow:hidden;min-height:340px}.vph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vph figcaption{position:absolute;left:0;right:0;bottom:0;padding:28px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.75))}.vph p{color:#fff!important;font-size:20px!important}.vph cite{color:rgba(255,255,255,.8)!important}
+.pmapgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-bottom:40px}
+.pcol{display:flex;flex-direction:column;align-items:stretch}
+.pcard{background:var(--card);border-radius:22px;padding:22px 18px 18px;text-align:center;flex:1}
+.pcard small,.ncard small,.scard small{font-size:13px;font-weight:500;color:var(--mute);display:block}
+.pcard h3{font-size:19px;margin:12px 0 16px;min-height:2.6em}
+.pimg{position:relative;border-radius:16px;overflow:hidden;aspect-ratio:3/2}.pimg img{width:100%;height:100%;object-fit:cover;filter:grayscale(1)}
+.tags{position:absolute;left:8px;right:8px;bottom:8px;display:flex;flex-wrap:wrap;gap:5px;justify-content:center}.tags span{background:rgba(20,22,26,.72);color:#fff;font-size:11.5px;font-weight:500;padding:5px 9px;border-radius:99px;backdrop-filter:blur(4px)}
+.ln{display:block;width:0;height:26px;border-left:2px dashed #c4c8ce;margin:0 auto}
+.ncard{background:#dfe6f0;border-radius:18px;padding:18px 20px;min-height:118px}.ncard p{margin:8px 0 0;font-size:15.5px;line-height:1.45;color:var(--ink)}
+.scard{text-align:center;padding:4px 6px 0}.scard b{display:block;margin-top:6px;font-size:17px;line-height:1.3;color:#5b84c4}
+:root[data-theme=dark] .ncard{background:#1f2633}
+@media(max-width:1000px){.pmapgrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.pmapgrid{grid-template-columns:1fr}.voices{grid-template-columns:1fr!important}.pcard h3{min-height:0}}
+/* 01 background: dark grey, continuing from the road photo */
+#background{--bg:#17191d;--card:#2f333a;--ink:#eef0f3;--mute:#a3a9b2;--line:#2e3137;color-scheme:dark;background:var(--bg);color:var(--ink)}
+#background .bg-over{background:linear-gradient(180deg,rgba(23,25,29,0) 30%,rgba(23,25,29,.7) 78%,#17191d 100%)}
+/* 4-3 how it works: photo and parts at equal height */
+.tech{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:stretch}
+.tech .photo.tall{height:100%;min-height:320px;display:flex;align-items:center;justify-content:center}
+.tech .photo.tall img{width:100%;height:100%;object-fit:contain}
+.parts{grid-template-columns:repeat(2,minmax(0,1fr))}
+.part{grid-template-columns:1fr;gap:8px;align-items:start;padding:18px}
+.part>span{text-align:left;font-size:22px;line-height:1}
+@media(max-width:860px){.tech{grid-template-columns:1fr}.tech .photo.tall{height:auto}}
+@media(max-width:520px){.parts{grid-template-columns:1fr}}
+/* expression explorer: view centred, moment picker below */
+.ex{grid-template-columns:minmax(0,1fr);justify-items:center;gap:24px}
+.ex .view{order:1;width:100%;max-width:880px}
+.ex .states{order:2;display:flex;flex-wrap:wrap;justify-content:center;gap:8px;max-width:960px;max-height:none;overflow:visible;padding:0}
+.ex .states button{display:inline-flex;align-items:baseline;gap:6px;border:1px solid var(--line);background:var(--bg);border-radius:99px;padding:8px 14px;min-height:40px}
+.ex .states button span{font-size:14.5px}
+.ex .states button small{font-size:12px}
+.ex .states button[aria-selected=true]{background:var(--bg);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+.ex .states{display:grid;grid-auto-flow:row;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;max-width:1000px}
+.ex .states button{display:flex;flex-wrap:wrap;justify-content:center;align-items:baseline;column-gap:6px;row-gap:0;text-align:center}
+@media(max-width:860px){.ex .states{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:560px){.ex .states{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* reveal + lightbox */
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s,transform .7s}
+.rv.in{opacity:1;transform:none}
+#lb{position:fixed;inset:0;z-index:50;background:rgba(10,12,16,.86);display:none;place-items:center;padding:4vw;cursor:zoom-out}
+#lb.open{display:grid}#lb img{max-height:92vh;border-radius:12px;background:#fff}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none;transition:none}.m-greet,.m-nod,.m-shake{animation:none}html{scroll-behavior:auto}.bar i b{transition:none}}
+</style>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<nav><div class="wrap"><b>PALong</b>
+<div class="links" id="links">
+<a href="#background">Background</a><a href="#research">Research</a><a href="#findings">Findings</a><a href="#design">Design</a><a href="#scenario">Scenario</a><a href="#impact">Impact</a></div>
+</div><div id="prog"></div></nav>
 
-  <!-- ===================== INTRO ===================== -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-inner">
-      <p class="intro-word">//<span class="rn">[NAME]</span>/</p>
-      <p class="intro-sub">a companion for life beyond driving</p>
-    </div>
-    <button class="intro-skip" type="button">Skip intro</button>
-  </div>
+<header class="hero">
+<div class="wrap">
+<div class="htxt">
+<span class="tag">Stanford Longevity Design Challenge 2026–27</span>
+<h1>PALong</h1>
+<p class="lead">A portable robot companion that supports older adults through every stage of driving, from confident trips to life beyond the wheel.</p>
+</div>
+<div class="hgif"><img src="img/bot-hero.gif" alt="PALong on a car dashboard above the navigation screen, cycling through expressions and short lines such as Good morning, Susan and Watch the car ahead" width="1688" height="932"></div>
+</div>
+</header>
 
-  <!-- ===================== NAV ===================== -->
-  <header class="nav" id="nav">
-    <a class="logo" href="#overview" aria-label="Back to overview">
-      <span class="logo-mark" aria-hidden="true"><i></i><i></i></span>
-      <span class="rn">[NAME]</span>
-    </a>
-    <nav class="nav-links" id="navLinks" aria-label="Main">
-      <a href="#overview">Overview</a>
-      <a href="#experience">Experience</a>
-      <a href="#design">Design</a>
-      <a href="#research">Research</a>
-      <a href="#team">Team</a>
-    </nav>
-    <div class="nav-right">
-      <button class="textsize" id="textSize" type="button" aria-pressed="false" title="Larger text">A<sup>+</sup></button>
-      <a class="btn btn-pill" href="#open-source">Open Source</a>
-      <button class="menu-btn" id="menuBtn" type="button" aria-expanded="false" aria-controls="navLinks" aria-label="Open menu"><span></span><span></span></button>
-    </div>
-  </header>
+<div class="wrap">
+<dl class="meta">
+<div><dt>Category</dt><dd>Mobility and Physical Safety</dd></div>
+<div><dt>For</dt><dd>U.S. drivers 65+</dd></div>
+<div><dt>Team</dt><dd>2 UX designers, 1 robotics engineer</dd></div>
+<div><dt>Timeline</dt><dd>Nov 2026 · Round 1</dd></div>
+</dl>
+</div>
 
-  <main id="main">
-    <!-- ===================== HERO / OVERVIEW ===================== -->
-    <section class="hero" id="overview">
-      <div class="grid-bg" aria-hidden="true"></div>
-      <div class="hero-wrap">
-        <div class="hero-copy">
-          <p class="eyebrow"><span class="dot-live"></span> Human-Centered Robotics for Longevity</p>
-          <h1 class="hero-title">
-            <span class="line"><span>Mobility changes.</span></span>
-            <span class="line"><span>Independence</span></span>
-            <span class="line"><span class="accent">continues.</span></span>
-          </h1>
-          <p class="hero-lede">Meet <strong class="rn">[NAME]</strong> — a portable robot that rides on your dashboard, taps gently on your seatbelt, and clips to your bag when you step out. It helps older adults drive safely today, practice new ways to get around, and stay connected after the keys are handed over.</p>
-          <div class="hero-cta">
-            <a class="btn btn-dark" href="#try">Try the simulator <span aria-hidden="true">→</span></a>
-            <a class="btn btn-ghost" href="#recipes">Build an outing recipe</a>
-          </div>
-        </div>
+<section id="background" class="bgsec">
+<div class="bg-hero"><img src="img/bg-road.jpg" alt="A pickup truck on an empty two-lane road through farmland at sunset, a grain silo in the distance" width="1536" height="864">
+<div class="bg-over"><div class="wrap"><div class="n" style="color:#fff;opacity:.85">01 Background</div>
+<h2>For many older Americans, the car is how everyday life happens.</h2>
+<p class="lead">Groceries, the doctor, a friend's birthday. Outside big cities there is often no other way to get there.</p></div></div></div>
+<div class="band" style="padding-top:clamp(12px,1.5vw,20px)"><div class="wrap">
+<div class="g3">
+<div class="card rv"><div class="big">~9 in 10</div><h3>daily trips by adults 65+ are made in a car</h3><div class="src">National Household Travel Survey</div></div>
+<div class="card rv"><div class="big">1 in 5</div><h3>older adults live in rural areas, where transit is thin</h3><div class="src">U.S. OPM, LTC Care Navigator</div></div>
+<div class="card rv"><div class="big">7–10 yrs</div><h3>is how long people tend to outlive their ability to drive safely</h3><div class="src">AAA</div></div>
+</div>
+<div class="voices">
+<figure class="vph rv"><img src="img/pp-stop.jpg" alt="An older woman waiting alone at a rural bus stop beside an empty road" width="900" height="600"><figcaption><p>“There’s no buses out here, not in this kind of rural area out here.”</p><cite>Kennie Sandbothe, 77, who stopped driving, outside Kansas City · WSMV, Oct 2026</cite></figcaption></figure>
+<div class="vcol">
+<blockquote class="card rv"><p>“There is no public transportation here.”</p><cite>Said at a senior center in Tribune, Kansas (pop. ~800) · KCUR, 2023</cite></blockquote>
+<div class="card rv"><p class="vq">In rural Maine, older adults told researchers they travel hours for routine care, with few if any transit options outside the cities.</p><cite>University of Maine, rural older adults study</cite></div>
+</div></div>
+<p class="small mute" style="margin-top:14px">Photographs are illustrative.</p>
+</div></div>
+</section>
 
-        <div class="hero-stage" id="heroStage">
-          <div class="stage-blob" aria-hidden="true"></div>
-          <div class="hero-robot" id="heroRobot"></div>
-          <img class="hero-img" id="heroImg" alt="" hidden />
-          <div class="bubble" id="heroBubble" role="status" aria-live="polite">Hello! Move your cursor — I'm listening.</div>
-          <!-- callouts -->
-          <button class="callout c1" data-act="greeting" type="button"><span class="cdot"></span><span class="clabel"><b>Expressive face</b>Warm, simple cues</span></button>
-          <button class="callout c2" data-act="nod" type="button"><span class="cdot"></span><span class="clabel"><b>Pitch ±20° · Yaw ±45°</b>Nods, turns to who it's addressing</span></button>
-          <button class="callout c3" data-act="listening" type="button"><span class="cdot"></span><span class="clabel"><b>Voice-first</b>On-board speech, no screen tapping</span></button>
-          <button class="callout c4" data-act="haptic" type="button"><span class="cdot"></span><span class="clabel"><b>Seatbelt haptics</b>Guidance without eyes off road</span></button>
-          <button class="callout c5" data-act="bag" type="button"><span class="cdot"></span><span class="clabel"><b>Detach &amp; clip</b>Goes with you beyond the car</span></button>
-        </div>
-      </div>
+<section class="band" id="research" style="background:var(--field)">
+<div class="wrap">
+<div class="chap rv"><div class="n">02 Research</div><div><h2>Driving is getting harder, quietly, and few have a plan</h2>
+<p class="lead mute">National survey data, published studies, and the products people use today.</p></div></div>
+<h3 class="sub rv">1. What the data says</h3>
+<div class="g3">
+<div class="card rv" style="background:var(--bg)"><div class="vhead"><div class="big">62%</div><span class="emo" aria-hidden="true">🚗</span></div><h3>of adults 65+ still drive most days</h3><div class="waffle" role="img" aria-label="62 of 100 adults aged 65 and over drive most days"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><div class="src">U-M Poll on Healthy Aging, 2025</div></div>
+<div class="card rv" style="background:var(--bg)"><div class="vhead"><h3 style="margin:0">They already sense it getting harder</h3><span class="emo" aria-hidden="true">📉</span></div><div class="cols" role="img" aria-label="81% feel very confident driving today; 43% expect to in 5 years"><div><b>81%</b><i style="--h:81%"></i><span>Confident today</span></div><div class="drop" aria-hidden="true">−38 pts</div><div><b>43%</b><i style="--h:43%" class="lo"></i><span>Expect in 5 years</span></div></div><div class="src">U-M Poll on Healthy Aging, 2025</div></div>
+<div class="card rv" style="background:var(--bg)"><div class="donut" style="--p:54" role="img" aria-label="54% have no plan"><div><b>54%</b><span>🗺️ no plan</span></div></div><h3>have no plan for when they can no longer drive</h3><div class="src">U-M Poll on Healthy Aging, 2025</div></div>
+</div>
+<div class="g2" style="margin-top:20px">
+<div class="card rv" style="background:var(--bg)"><div class="vhead"><h3 style="margin:0">68% already avoid driving in at least one situation</h3><span class="emo" aria-hidden="true">🙅</span></div>
+<div class="bars" data-bars>
+<div class="bar"><span>🌧️ Bad weather</span><i><b style="--w:53%"></b></i><em>53%</em></div>
+<div class="bar"><span>🌙 At night</span><i><b style="--w:48%"></b></i><em>48%</em></div>
+<div class="bar"><span>🚦 Heavy traffic</span><i><b style="--w:25%"></b></i><em>25%</em></div>
+<div class="bar"><span>📍 New places</span><i><b style="--w:16%"></b></i><em>16%</em></div>
+<div class="bar"><span>🛣️ Freeways</span><i><b style="--w:15%"></b></i><em>15%</em></div>
+</div><div class="src">Drivers 65+ · U-M Poll on Healthy Aging, 2025</div></div>
+<div class="card rv" style="background:var(--bg)"><div class="vhead"><h3 style="margin:0">Older drivers are more often at fault in the crashes they're in</h3><span class="emo" aria-hidden="true">💥</span></div>
+<div class="bars" data-bars>
+<div class="bar"><span>Age 45–64</span><i><b style="--w:45.5%"></b></i><em>45.5%</em></div>
+<div class="bar"><span>65–74</span><i><b style="--w:50.7%"></b></i><em>50.7%</em></div>
+<div class="bar"><span>75–84</span><i><b style="--w:61.3%"></b></i><em>61.3%</em></div>
+<div class="bar"><span>85+</span><i><b style="--w:72.5%"></b></i><em>72.5%</em></div>
+</div><div class="src">Share of crashes where the driver was at fault · Iowa crash records, 2010–2020</div></div>
+</div>
+<div class="card rv stopcard" style="margin-top:20px;background:var(--bg)">
+<div><span class="emo" aria-hidden="true">😔</span><h3 style="margin-top:10px">Yet stopping isn't a safe default</h3><p>Giving up driving is linked to nearly double the odds of depressive symptoms.</p></div>
+<div><div class="bars" data-bars>
+<div class="bar"><span>Still driving</span><i><b style="--w:52%"></b></i><em>1.00</em></div>
+<div class="bar"><span>Stopped driving</span><i><b style="--w:100%;background:var(--red)"></b></i><em>1.91×</em></div>
+</div><div class="src">Odds of depressive symptoms · Chihuri et al., 2016</div></div>
+</div>
+<h3 class="sub rv">2. What studies tell us, and what it means for PALong</h3>
+<div class="g3">
+<div class="card rv" style="background:var(--bg)"><h3>Planning and practice ease the transition</h3><p>Dickerson et al., 2024</p><p class="so">→ PALong helps practise other ways to get around before they're needed.</p></div>
+<div class="card rv" style="background:var(--bg)"><h3>In-car robots helped younger drivers, not older ones</h3><p>Nakagawa et al., 2019 · n=126</p><p class="so">→ Voice-first, short lines, restrained motion while driving.</p></div>
+<div class="card rv" style="background:var(--bg)"><h3>Older adults read strong, still faces best</h3><p>Beer et al., 2015 · Boutet et al., 2024</p><p class="so">→ Simple, bold expressions on a small screen.</p></div>
+</div>
+<h3 class="sub rv">3. What already exists</h3>
+<div class="card rv" style="margin-top:20px;background:var(--bg)">
+<h3>A companion through the driving transition</h3>
+<p class="mute small" style="margin:6px 0 0">Comparing physical form and support across life before, during, and after driving.</p>
+<img class="pmapimg" src="img/pmap.png" width="1144" height="644" alt="Positioning map. Embodied companions focused on general companionship: LOVOT, ElliQ, Kirobo Mini, RoBoHoN, NIO NOMI and MIT AIDA. Screen, plan or service tools focused on mobility: Garmin DriveSmart, GoGoGrandparent, MyMobility Plan and CarFreeMe. PALong sits alone in the opportunity zone: embodied and supporting mobility across the driving transition, companionship that moves with you.">
+<p style="margin:18px 0 0;font-weight:500">PALong brings companionship and mobility support together, adapting as people drive, drive less, and explore other ways to get around.</p>
+<p class="small mute" style="margin:8px 0 0">Illustrative positioning based on our review of published product descriptions.</p>
+</div>
+</div>
+</section>
 
-      <div class="phases" role="tablist" aria-label="Life-course phases">
-        <button class="phase p1 active" role="tab" aria-selected="true" data-phase="drive">
-          <span class="ph-num">01</span><span class="ph-name">Drive</span>
-          <span class="ph-desc">Co-pilot on the dashboard: calm, voice-first reminders that respect your control.</span>
-        </button>
-        <button class="phase p2" role="tab" aria-selected="false" data-phase="transition">
-          <span class="ph-num">02</span><span class="ph-name">Transition</span>
-          <span class="ph-desc">Practice buses, rides and walks while you still drive — before you have to.</span>
-        </button>
-        <button class="phase p3" role="tab" aria-selected="false" data-phase="live">
-          <span class="ph-num">03</span><span class="ph-name">Live</span>
-          <span class="ph-desc">Keep visiting the places and people you love, with outing recipes you built.</span>
-        </button>
-      </div>
-    </section>
+<section class="band" id="findings">
+<div class="wrap">
+<div class="chap rv"><div class="n">03 Findings</div><div><h2>From pain points to design decisions</h2><p class="lead mute">Each problem we heard maps to one need and one PALong feature.</p></div></div>
+<div class="pmapgrid"><div class="pcol rv"><div class="pcard"><small>Pain point 1</small><h3>Some drives feel stressful</h3><div class="pimg"><img src="img/pp-drive.jpg" alt="" width="900" height="600"><div class="tags"><span>Night</span><span>Heavy traffic</span><span>Cut-ins</span></div></div></div>
+<i class="ln"></i><div class="ncard"><small>Need 1</small><p>Calm, timely support that doesn't add distraction</p></div><i class="ln"></i><div class="scard"><small>Solution 1</small><b>Voice-first guidance & stress-aware rest offers</b></div></div><div class="pcol rv"><div class="pcard"><small>Pain point 2</small><h3>The trip is bigger than the drive</h3><div class="pimg"><img src="img/pp-trip.jpg" alt="" width="900" height="600"><div class="tags"><span>Parking</span><span>Belongings</span><span>Heavy bags</span></div></div></div>
+<i class="ln"></i><div class="ncard"><small>Need 2</small><p>Help before and after the drive, not only during it</p></div><i class="ln"></i><div class="scard"><small>Solution 2</small><b>Arrival support: parking, reminders, find my car</b></div></div><div class="pcol rv"><div class="pcard"><small>Pain point 3</small><h3>Asking for help feels like a burden</h3><div class="pimg"><img src="img/pp-help.jpg" alt="" width="900" height="600"><div class="tags"><span>Rides</span><span>Repeated calls</span><span>Tracking</span></div></div></div>
+<i class="ln"></i><div class="ncard"><small>Need 3</small><p>Reach family on their own terms, without being watched</p></div><i class="ln"></i><div class="scard"><small>Solution 3</small><b>Ask-first sharing with family and friends</b></div></div><div class="pcol rv"><div class="pcard"><small>Pain point 4</small><h3>No plan for life after driving</h3><div class="pimg"><img src="img/pp-stop.jpg" alt="" width="900" height="600"><div class="tags"><span>No transit</span><span>No practice</span><span>No plan</span></div></div></div>
+<i class="ln"></i><div class="ncard"><small>Need 4</small><p>Practise other ways to get around, before it's needed</p></div><i class="ln"></i><div class="scard"><small>Solution 4</small><b>Route recipes on a detachable display</b></div></div></div>
+<div class="ask rv"><small>Design question</small><p>How might a small robot help older adults keep the outings that matter, and the people in them, as driving gets harder?</p></div>
+</div>
+</section>
 
-    <!-- marquee -->
-    <div class="marquee" aria-hidden="true">
-      <div class="marquee-track">
-        <span>Drive</span><i>✦</i><span>Transition</span><i>✦</i><span>Live</span><i>✦</i><span>Outing recipes</span><i>✦</i><span>Open-source hardware</span><i>✦</i><span>$199 target</span><i>✦</i><span>No subscription</span><i>✦</i>
-        <span>Drive</span><i>✦</i><span>Transition</span><i>✦</i><span>Live</span><i>✦</i><span>Outing recipes</span><i>✦</i><span>Open-source hardware</span><i>✦</i><span>$199 target</span><i>✦</i><span>No subscription</span><i>✦</i>
-      </div>
-    </div>
+<section class="band" id="design" style="background:var(--field)">
+<div class="wrap">
+<div class="chap rv"><div class="n">04 Design</div><div><h2>One companion, from the dashboard to the bag strap</h2>
+<p class="lead mute">A display face that lifts off, a two-axis neck to nod and turn, and a voice used only for short lines.</p></div></div>
+<div class="forms rv"><figure><img src="img/pal-a.jpg" alt="PALong: an egg-shaped white robot with a grey knit lower half, a raised rounded-square display showing two white eyes, on a round base with a warm light ring" width="1197" height="798"><figcaption>Final form</figcaption></figure>
+<figure><img src="img/pal-b.jpg" alt="PALong in six colourways: white, yellow, orange, blue, pink and green" width="1197" height="798"><figcaption>Colourways to fit each person</figcaption></figure></div>
 
-    <!-- ===================== 3D SHOWCASE (scroll-driven) ===================== -->
-    <section class="showcase" id="meet" aria-label="3D view of the robot">
-      <div class="sc-sticky">
-        <div class="sc-copy">
-          <p class="kicker">01 — Meet <span class="rn">[NAME]</span></p>
-          <ol class="sc-steps" id="scSteps">
-            <li class="on"><span class="sc-n">01</span><div><b>A face that feels familiar</b><p>A small screen with a handful of warm expressions — easy to read at a glance, never busy.</p></div></li>
-            <li><span class="sc-n">02</span><div><b>Nods, turns, attends</b><p>Two motors: pitch ±20° to acknowledge, yaw ±45° to face whoever it's talking to.</p></div></li>
-            <li><span class="sc-n">03</span><div><b>Open inside</b><p>Single-board computer, mics, speaker, GPS, battery — off-the-shelf parts anyone can repair.</p></div></li>
-            <li><span class="sc-n">04</span><div><b>Lifts off the dock</b><p>Magnetic dock in the car; a keyring loop on the fixed body for your bag.</p></div></li>
-            <li><span class="sc-n">05</span><div><b>Ready for the next outing</b><p>From co-pilot to walking partner — one companion across the whole transition.</p></div></li>
-          </ol>
-          <div class="sc-progress" aria-hidden="true"><i id="scBar"></i></div>
-        </div>
-        <div class="sc-canvas" id="scCanvas">
-          <div class="sc-fallback" id="scFallback"></div>
-          <div class="sc-labels" id="scLabels" aria-hidden="true"></div>
-          <p class="sc-hint" id="scHint">Scroll to explore · drag to rotate</p>
-        </div>
-      </div>
-    </section>
+<h3 class="rv" style="margin-top:64px;font-size:clamp(24px,2.6vw,30px)">4-1. Docking system</h3>
+<div class="rv" style="margin-top:18px"><div class="seg" role="tablist" id="dockTabs"><button role="tab" aria-selected="true" data-i="0">🚗 Dashboard dock</button><button role="tab" aria-selected="false" data-i="1">👜 Bag clip</button></div></div>
+<div class="dock rv">
+<div class="photo"><img id="dockImg" src="img/pal-car.jpg" alt="" width="1688" height="932"></div>
+<div><h3 id="dockT"></h3><p id="dockP" class="mute" style="margin-top:10px"></p></div>
+</div>
+<p class="note rv">Seatbelt dock considered, then set aside: NHTSA warns belt add-ons can change crash protection.</p>
 
-    <!-- ===================== PROBLEM ===================== -->
-    <section class="section" id="problem">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="kicker">02 — The problem</p>
-          <h2>Driving is often the first big thing we lose. <span class="muted">And it quietly shrinks a whole world.</span></h2>
-          <p class="sec-lede">There are no clear guidelines for when to stop, so the decision often arrives late — in a crisis, with no plan for what comes next. Especially in rural and suburban areas with little transit, losing the car can mean losing the routine.</p>
-        </div>
-        <div class="charts" id="charts">
-          <article class="chart-card reveal" data-chart="dep">
-            <p class="chart-k">Mental health</p>
-            <h3>Stopping driving nearly <em>doubles</em> the odds of depressive symptoms</h3>
-            <div class="bars">
-              <div class="bar-row"><span class="bar-l">Still driving</span><div class="bar-track"><i class="bar" style="--v:.4"></i></div><b class="count" data-to="1" data-dec="2">1.00</b></div>
-              <div class="bar-row"><span class="bar-l">Stopped driving</span><div class="bar-track"><i class="bar is-hot" style="--v:.764"></i><i class="ci" style="--a:.644;--b:.908"></i></div><b class="count" data-to="1.91" data-dec="2">0</b></div>
-            </div>
-            <p class="chart-note">Pooled odds ratio from 5 studies (95% CI 1.61–2.27). Reference = current drivers.</p>
-            <p class="src">Chihuri et al., 2016 · J Am Geriatr Soc</p>
-          </article>
-          <article class="chart-card reveal" data-chart="years">
-            <p class="chart-k">Life after the keys</p>
-            <h3>Most people outlive their driving by <em>7–10 years</em></h3>
-            <div class="timeline-chart">
-              <div class="tl-row"><span class="bar-l">Men</span><div class="tl-track"><i class="tl-drive" style="--w:52.4%">Driving ≈ 11 yrs</i><i class="tl-after" style="--w:33.3%">≈ 7 yrs</i></div></div>
-              <div class="tl-row"><span class="bar-l">Women</span><div class="tl-track"><i class="tl-drive" style="--w:52.4%">Driving ≈ 11 yrs</i><i class="tl-after" style="--w:47.6%">≈ 10 yrs</i></div></div>
-              <div class="tl-axis"><span>Age 70–74</span><span>+21 yrs</span></div>
-            </div>
-            <p class="chart-note">Years still driving vs. years depending on other transportation, for drivers aged 70–74.</p>
-            <p class="src">Foley et al., 2002 · Am J Public Health</p>
-          </article>
-          <article class="chart-card reveal" data-chart="ltc">
-            <p class="chart-k">Independence</p>
-            <h3>Former drivers were nearly <em>5×</em> as likely to enter long-term care</h3>
-            <div class="dots-chart" aria-hidden="true">
-              <div><span class="dots" data-n="1"></span><span class="bar-l">Current drivers</span></div>
-              <div><span class="dots is-hot" data-n="5"></span><span class="bar-l">Former drivers</span></div>
-            </div>
-            <p class="chart-note">Relative likelihood of admission to long-term care, from one study in the review.</p>
-            <p class="src">Reported in Chihuri et al., 2016</p>
-          </article>
-          <article class="chart-card reveal" data-chart="lic">
-            <p class="chart-k">Who this affects</p>
-            <h3><em class="count" data-to="81" data-suffix="%">0%</em> of U.S. adults 65+ hold a driver's license</h3>
-            <div class="donut-wrap">
-              <svg class="donut" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="48" class="d-bg"/><circle cx="60" cy="60" r="48" class="d-fg" style="--p:.81"/></svg>
-              <p class="donut-txt">of <b>39.5 million</b> older adults — almost all of whom will face the transition.</p>
-            </div>
-            <p class="src">AAA Foundation for Traffic Safety, 2015</p>
-          </article>
-        </div>
-        <div class="compare reveal">
-          <h3>Why a robot — and not another app?</h3>
-          <div class="compare-grid">
-            <div class="cmp"><p class="cmp-t">Rides from family</p><p>Helpful, but can feel like being a burden and rules out spontaneous outings.</p></div>
-            <div class="cmp"><p class="cmp-t">In-car alerts &amp; voice assistants</p><p>Rigid, overwhelming, and they stay behind when the engine turns off.</p></div>
-            <div class="cmp"><p class="cmp-t">Caregiver GPS trackers</p><p>Useful for safety, but often feel like surveillance rather than support.</p></div>
-            <div class="cmp cmp-ours"><p class="cmp-t"><span class="rn">[NAME]</span></p><p>An embodied partner using touch, gesture and conversation — supportive without taking control, and portable from dashboard to daypack.</p></div>
-          </div>
-        </div>
-      </div>
-    </section>
+<h3 class="rv" style="margin-top:64px;font-size:clamp(24px,2.6vw,30px)">4-2. Interaction by situation</h3>
+<p class="mute rv" style="margin-top:10px">Twelve moments. Each has a face, a line, a motion and a light.</p>
+<div class="ex rv">
+<div class="states" role="tablist" id="states"></div>
+<div class="view">
+<div class="scr"><img id="exImg" src="img/face-01.jpg" alt="" width="240" height="240"><i id="exLed"></i></div>
+<div class="vt">
+<small class="eb"><span id="exGroup"></span><span id="exNum"></span></small>
+<p class="say" id="exSay"></p>
+<dl class="spec">
+<div><dt>🖥️ Display</dt><dd id="exD"></dd></div>
+<div><dt>↕️ Motion</dt><dd id="exM"></dd></div>
+<div><dt>💡 Dock light</dt><dd id="exL"></dd></div>
+</dl>
+<div class="vnav"><button id="exPrev" aria-label="Previous moment">←</button><button id="exNext" aria-label="Next moment">→</button></div>
+</div>
+</div>
+</div>
+<p class="mute rv" style="margin-top:44px;font-weight:500">Faces on the screen, gestures with the body</p>
+<div class="moves">
+<div class="move rv"><div class="face"><img class="m-greet" src="img/face-01.jpg" alt="" width="380" height="300"></div><div><h3>Greeting</h3><p>Look, greet left, greet right. Parked only.</p></div></div>
+<div class="move rv"><div class="face"><img class="m-nod" src="img/face-06.jpg" alt="" width="380" height="300"></div><div><h3>Voice</h3><p>Listen, small nod, answer.</p></div></div>
+<div class="move rv"><div class="face"><img class="m-shake" src="img/face-09.jpg" alt="" width="380" height="300"></div><div><h3>Attention</h3><p>Red screen, one shake, a spoken cue.</p></div></div>
+</div>
 
-    <!-- ===================== EXPERIENCE: SIMULATOR ===================== -->
-    <section class="section section-dark" id="experience">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="kicker">03 — Experience</p>
-          <h2>One companion, three places to be. <span class="muted">Try how <span class="rn">[NAME]</span> talks, taps and turns.</span></h2>
-        </div>
+<h3 class="rv" style="margin-top:64px;font-size:clamp(24px,2.6vw,30px)">4-3. How it works</h3>
+<p class="mute rv" style="margin-top:10px">Off-the-shelf parts, a 3D-printed shell, speech processed on the robot.</p>
+<div class="tech rv" style="margin-top:20px">
+<div class="photo tall" data-zoom="img/pal-a.jpg"><img src="img/pal-a.jpg" alt="PALong final form" width="1197" height="798"></div>
+<div class="parts">
+<div class="part"><span>🖥️</span><div><b>Display puck</b><p>2.0″ 320×240 screen, magnetic pogo-pin mount</p></div></div>
+<div class="part"><span>↕️</span><div><b>Two-axis neck</b><p>2 micro servos: nod ±20–30°, turn ±60–90°</p></div></div>
+<div class="part"><span>🎙️</span><div><b>Listen and speak</b><p>4-mic array with noise suppression, 40 mm speaker</p></div></div>
+<div class="part"><span>🧩</span><div><b>Think</b><p>Raspberry Pi with on-device speech, no phone needed</p></div></div>
+<div class="part"><span>📡</span><div><b>Sense</b><p>GNSS, motion sensor, hall sensor that detects docking</p></div></div>
+<div class="part"><span>🔋</span><div><b>Power</b><p>5,000 mAh battery, USB-C, base with light ring</p></div></div>
+</div>
+</div>
+<div class="bom">
+<div class="card rv" style="background:var(--bg)"><h3>Prototype parts list</h3>
+<div class="stack"><i style="flex:164.44"></i><i style="flex:58.52"></i><i style="flex:38"></i><i style="flex:38"></i></div>
+<div class="legend">
+<div><i style="background:var(--blue)"></i><span>Computing, audio, display</span><b>$164.44</b></div>
+<div><i style="background:#6b717a"></i><span>Actuation and sensors</span><b>$58.52</b></div>
+<div><i style="background:#c4c8ce"></i><span>Power and battery</span><b>$38.00</b></div>
+<div><i style="background:#9aa1ab"></i><span>Shell and attachments</span><b>$38.00</b></div>
+<div style="border-top:1px solid var(--line);padding-top:8px"><i></i><span style="font-weight:600">Total ($343.80 with 15% buffer)</span><b>$298.96</b></div>
+</div></div>
+<div class="card rv" style="background:var(--bg)"><h3>At scale (10,000 units)</h3>
+<div class="price" style="margin-top:18px">
+<div><span>Unit cost</span><b>$135</b></div>
+<div><span>Target retail</span><b>$199</b></div>
+<div><span>Smartphone kit</span><b>$59</b></div>
+<div style="border:0"><span>Subscription</span><b>None</b></div>
+</div></div>
+</div>
 
-        <div class="window reveal" id="try">
-          <div class="win-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="win-title"><span class="rn">[NAME]</span> · behavior simulator</span>
-            <span class="win-tag">Simulation</span>
-          </div>
-          <div class="win-tabs" role="tablist" aria-label="Dock context">
-            <button role="tab" class="wtab active" aria-selected="true" data-ctx="dash">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15a9 9 0 0 1 18 0" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 15l4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>Dashboard dock</button>
-            <button role="tab" class="wtab" aria-selected="false" data-ctx="belt">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l14 18M9 3l10 13" fill="none" stroke="currentColor" stroke-width="2"/></svg>Seatbelt dock</button>
-            <button role="tab" class="wtab" aria-selected="false" data-ctx="bag">
-              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="8" width="16" height="13" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M9 8V6a3 3 0 0 1 6 0v2" fill="none" stroke="currentColor" stroke-width="2"/></svg>Bag clip</button>
-          </div>
-          <div class="win-body">
-            <div class="sim-stage" id="simStage" data-ctx="dash">
-              <div class="sim-scene" aria-hidden="true">
-                <div class="scene-dash"></div>
-                <div class="scene-belt"></div>
-                <div class="scene-bag"></div>
-                <span class="seat seat-driver">Driver</span>
-                <span class="seat seat-pass">Passenger</span>
-              </div>
-              <div class="sim-robot" id="simRobot"></div>
-              <div class="haptic-meter" id="hapticMeter" aria-hidden="true"></div>
-              <div class="caption" id="simCaption" role="status" aria-live="polite">
-                <span class="cap-who"><span class="rn">[NAME]</span></span>
-                <span class="cap-text">Pick a scenario or play with expressions and motion.</span>
-              </div>
-            </div>
+<h3 class="rv" style="margin-top:64px;font-size:clamp(24px,2.6vw,30px)">4-4. Try it: nod and turn</h3>
+<p class="mute rv" style="margin-top:10px">Play a moment on the dashboard. The body tilts and turns on its dock; drag the sliders to try it.</p>
+<div class="sim rv">
+<div class="stage" id="stage">
+<span class="seat l" id="seatL">DRIVER</span><span class="seat r" id="seatR">PASSENGER</span>
+<div class="pal" aria-label="PALong on the dashboard dock">
+<img class="base" src="img/pal-base.png" alt="" width="752" height="800"><svg class="led" id="ring" viewBox="0 0 752 800" aria-hidden="true"><defs><filter id="ledGlow" x="-20%" y="-200%" width="140%" height="500%"><feGaussianBlur stdDeviation="5"/></filter></defs><path id="ledPath" d="M162 655 Q376 726 592 651" pathLength="100"/><use href="#ledPath" class="glow"/><use href="#ledPath" class="core"/></svg><div class="bodyg" id="bodyg"><img class="egg" src="img/pal-egg.png" alt="" width="752" height="800"><div class="puck" id="puck"><img id="simFace" src="img/face-01.jpg" alt="Greeting face"></div></div>
+</div>
+<div class="bub" aria-live="polite"><small>PALong</small><span id="simSay">On the dashboard: short lines, small motions, and it turns to whoever it's talking to.</span></div>
+</div>
+<div class="panel">
+<div><h4>Scenarios</h4><div class="scns" id="scns"></div></div>
+<div><h4>Expression</h4><div class="pills" id="exprs"></div></div>
+<div><h4>Motion</h4><div class="pills"><button id="mNod">↕️ Nod</button><button id="mTilt">↩️ Tilt</button><button id="mShake">↔️ Turn</button><button id="mReset">⟲ Reset</button></div></div>
+<div class="sl"><label for="pitch">Tilt <output id="pv">0°</output></label><input type="range" id="pitch" min="-10" max="10" value="0"></div>
+<div class="sl"><label for="yaw">Turn <output id="yv">0°</output></label><input type="range" id="yaw" min="-60" max="60" value="0"></div>
+<p class="small mute" style="margin:0">While the car is moving, PALong keeps lines short and motion small. Simulation only.</p>
+</div>
+</div>
+</div>
+</section>
 
-            <div class="sim-panel">
-              <div class="panel-group">
-                <p class="panel-label">Scenarios</p>
-                <div class="scenarios" id="scenarios"></div>
-              </div>
-              <div class="panel-group">
-                <p class="panel-label">Expression</p>
-                <div class="chips" id="exprChips">
-                  <button class="chip" data-expr="greeting">Greeting</button>
-                  <button class="chip active" data-expr="listening">Listening</button>
-                  <button class="chip" data-expr="concern">Concern</button>
-                  <button class="chip" data-expr="thinking">Thinking</button>
-                  <button class="chip" data-expr="calm">Calm</button>
-                </div>
-              </div>
-              <div class="panel-group">
-                <p class="panel-label">Motion</p>
-                <div class="chips">
-                  <button class="chip" id="btnNod">Nod <small>acknowledge</small></button>
-                  <button class="chip" id="btnShake">Shake <small>correct</small></button>
-                </div>
-                <label class="slider"><span>Pitch <output id="pitchOut">0°</output></span>
-                  <input type="range" id="pitch" min="-20" max="20" value="0" /></label>
-                <label class="slider"><span>Yaw <output id="yawOut">0°</output></span>
-                  <input type="range" id="yaw" min="-45" max="45" value="0" /></label>
-              </div>
-              <p class="panel-note">Restrained by design: while the car is moving, <span class="rn">[NAME]</span> speaks briefly, avoids animations that pull the eye, and lets haptics carry routine cues.</p>
-            </div>
-          </div>
-        </div>
+<section class="band" id="scenario">
+<div class="wrap">
+<div class="chap rv"><div class="n">05 Scenario</div><div><h2>Three outings, three kinds of support</h2><p class="lead mute">Pick a story, then use the arrows to follow it.</p></div></div>
+<div class="rv"><div class="seg" role="tablist" id="scTabs"></div></div>
+<p class="sc-sum mute" id="scSum"></p>
+<div class="rail" id="rail" tabindex="0" aria-label="Storyboard"></div>
+<div class="ctl"><button id="prev" aria-label="Previous frame">←</button><button id="next" aria-label="Next frame">→</button><output id="count"></output><div class="dots" id="dots"></div></div>
+</div>
+</section>
 
-        <!-- car to bag -->
-        <div class="dock-swap reveal" id="dockSwap">
-          <div class="swap-copy">
-            <p class="kicker">Car → bag</p>
-            <h3>Parks with you. Then walks with you.</h3>
-            <ol class="swap-steps">
-              <li data-i="0" class="on"><b>Docked.</b> Magnetic alignment plus a mechanical latch keep it steady on the dash.</li>
-              <li data-i="1"><b>Detach.</b> It saves where you parked and what's next on your outing.</li>
-              <li data-i="2"><b>Clip on.</b> The keyring loop sits on the fixed body — the head still moves freely.</li>
-            </ol>
-            <button class="btn btn-light" id="swapBtn" type="button">Detach &amp; go <span aria-hidden="true">→</span></button>
-          </div>
-          <div class="swap-scene" id="swapScene" aria-label="Animation: robot moves from the car dashboard to a bag clip" role="img">
-            <svg class="swap-car" viewBox="0 0 300 200" aria-hidden="true">
-              <path d="M10 150 Q150 70 290 150 L290 200 L10 200Z" fill="#26324a"/>
-              <path d="M10 150 Q150 70 290 150" fill="none" stroke="#3b4a66" stroke-width="6"/>
-              <circle cx="80" cy="175" r="38" fill="none" stroke="#3b4a66" stroke-width="10"/>
-              <ellipse cx="190" cy="112" rx="34" ry="8" fill="#7fd8ff" opacity=".35"/>
-              <ellipse cx="190" cy="110" rx="28" ry="6" fill="#3b4a66"/>
-            </svg>
-            <svg class="swap-bag" viewBox="0 0 220 240" aria-hidden="true">
-              <path d="M70 70 V50 a40 40 0 0 1 80 0 V70" fill="none" stroke="#f2b544" stroke-width="12"/>
-              <rect x="20" y="70" width="180" height="160" rx="34" fill="#f2b544"/>
-              <rect x="50" y="150" width="120" height="56" rx="16" fill="#e0a12d"/>
-              <rect x="98" y="62" width="24" height="34" rx="8" fill="#d0d8e2" stroke="#5f6f84" stroke-width="3"/>
-            </svg>
-            <div class="swap-robot" id="swapRobot"></div>
-            <svg class="swap-arc" viewBox="0 0 600 300" aria-hidden="true"><path d="M180 150 Q330 -20 470 130" fill="none" stroke="#7fd8ff" stroke-width="3" stroke-dasharray="6 10"/></svg>
-          </div>
-        </div>
-      </div>
-    </section>
+<section class="band" id="impact" style="background:var(--field)">
+<div class="wrap">
+<div class="chap rv"><div class="n">06 Impact</div><div><h2>Keeping people moving, and connected</h2></div></div>
+<div class="g3 imp">
+<div class="card rv" style="background:var(--bg)"><img class="impimg" src="img/imp-1.jpg" alt="An older adult walking home from the market with a tote bag" loading="lazy"><div class="num">1</div><h3>Outings stay their own</h3>
+<dl class="bf"><dt>Before</dt><dd>A familiar trip feels harder, so it starts to feel not worth it.</dd><dt>After</dt><dd>They keep shopping on their own, with a practised bus route as backup.</dd></dl></div>
+<div class="card rv" style="background:var(--bg)"><img class="impimg" src="img/imp-2.jpg" alt="A diverse group of older friends sharing coffee and cake on a porch" loading="lazy"><div class="num">2</div><h3>Connected to everyday life, at their own pace</h3>
+<dl class="bf"><dt>Before</dt><dd>Fewer drives mean fewer visits, errands and gatherings, and daily life slowly shrinks.</dd><dt>After</dt><dd>They keep seeing friends and joining in, active on their own schedule.</dd></dl></div>
+<div class="card rv" style="background:var(--bg)"><img class="impimg" src="img/imp-3.jpg" alt="Two ways to use PALong: the Raspberry Pi body or a reused smartphone in a dock" loading="lazy"><div class="num">3</div><h3>Affordable and open</h3>
+<dl class="bf"><dt>Before</dt><dd>Companion robots can cost $249 up front plus $39–59 a month.</dd><dt>After</dt><dd>$199, or a $59 phone kit. No subscription, open-source design.</dd></dl></div>
+</div>
+<div class="card rv" style="margin-top:20px;background:var(--bg)"><h3>🧪 Next: testing</h3>
+<ul class="next mute" style="margin:12px 0 0;padding-left:18px">
+<li>Driving-simulator tests of distraction and timing</li>
+<li>Walking and transit trials with older adults</li>
+<li>Robot versus voice-only, to measure what the body adds</li></ul></div>
+</div>
+</section>
 
-    <!-- ===================== OUTING RECIPES ===================== -->
-    <section class="section" id="recipes">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="kicker">04 — Outing recipes</p>
-          <h2>Not a route. A recipe for getting there — <span class="muted">with rests, backups, and people built in.</span></h2>
-          <p class="sec-lede">Build a recipe, then practice it from your own point of view — with <span class="rn">[NAME]</span> docked on the dashboard or clipped to your bag.</p>
-        </div>
-        <div class="recipe reveal">
-          <div class="recipe-left">
-          <form class="recipe-form" id="recipeForm" onsubmit="return false">
-            <fieldset>
-              <legend>Where to?</legend>
-              <div class="chips" data-name="dest">
-                <button type="button" class="chip active" data-v="market">Farmers market</button>
-                <button type="button" class="chip" data-v="library">Library</button>
-                <button type="button" class="chip" data-v="cafe">Friend's café</button>
-                <button type="button" class="chip" data-v="clinic">Clinic</button>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>How?</legend>
-              <div class="chips" data-name="mode">
-                <button type="button" class="chip active" data-v="bus">Walk + bus</button>
-                <button type="button" class="chip" data-v="ride">Ride service</button>
-                <button type="button" class="chip" data-v="friend">Ride with a friend</button>
-                <button type="button" class="chip" data-v="drive">Drive &amp; walk (practice)</button>
-              </div>
-            </fieldset>
-            <fieldset>
-              <legend>Comfort</legend>
-              <label class="slider"><span>Longest walk before a rest <output id="walkOut">8 min</output></span>
-                <input type="range" id="walkMax" min="3" max="20" value="8" /></label>
-              <label class="check"><input type="checkbox" id="shareToggle" checked /> Invite someone to join or hear how it went</label>
-            </fieldset>
-            <p class="form-note">Ride services can include accessible, phone-call options such as GoGoGrandparent — no smartphone required.</p>
-          </form>
-          <div class="pov" id="pov"></div>
-          </div>
+<footer>
+<div class="wrap">
+<h2 style="font-size:clamp(28px,3.4vw,40px)">Team</h2>
+<div class="team">
+<div><b>Eunjung Kim</b><span>UX Designer · Carnegie Mellon University</span><span>Master, Interaction Design</span></div>
+<div><b>Chloe Kim</b><span>UX Designer · Harvard University</span><span>Master, Design Engineering</span></div>
+<div><b>Diana Nam</b><span>Robotics Engineer · MIT</span><span>PhD, Mechanical Engineering</span></div>
+</div>
+</div>
+</footer>
 
-          <article class="recipe-card" id="recipeCard" aria-live="polite">
-            <header>
-              <p class="rc-tag">Outing recipe</p>
-              <h3 id="rcTitle">Saturday at the farmers market</h3>
-              <p class="rc-meta" id="rcMeta"></p>
-            </header>
-            <ol class="rc-steps" id="rcSteps"></ol>
-            <div class="rc-return" id="rcReturn"></div>
-            <footer class="rc-foot">
-              <button class="btn btn-dark btn-sm" id="practiceBtn" type="button">Practice next step <span aria-hidden="true">→</span></button>
-              <span class="rc-progress" id="rcProgress">Not started</span>
-            </footer>
-          </article>
-        </div>
-      </div>
-    </section>
+<button id="toTop" aria-label="Back to top">↑</button>
+<div id="lb" role="dialog" aria-label="Image preview"><img alt=""></div>
 
-    <!-- ===================== JOURNEY ===================== -->
-    <section class="section section-soft" id="journey">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="kicker">05 — The journey</p>
-          <h2>From stressed &amp; hesitant <span class="muted">to active &amp; independent.</span></h2>
-        </div>
-        <div class="story reveal" id="story">
-          <div class="story-main">
-            <div class="story-stage" id="storyStage">
-              <div class="story-frames" id="storyFrames"></div>
-              <div class="story-ctrl">
-                <button type="button" id="storyPrev" aria-label="Previous scene">←</button>
-                <button type="button" id="storyPlay" aria-label="Pause">❚❚</button>
-                <button type="button" id="storyNext" aria-label="Next scene">→</button>
-              </div>
-            </div>
-            <div class="story-side">
-              <div class="story-overlay">
-                <span class="story-step" id="storyStep">01 / 08</span>
-                <h3 id="storyTitle"></h3>
-                <p id="storyText"></p>
-                <p class="story-says" id="storySaysWrap"><b class="rn">[NAME]</b><span id="storySays"></span></p>
-              </div>
-              <div class="story-mood" aria-hidden="true">
-                <div class="mood-bar"><i id="moodBar"></i></div>
-                <div class="mood-l"><span>Stressed &amp; hesitant</span><span>Active &amp; independent</span></div>
-              </div>
-            </div>
-          </div>
-          <div class="story-thumbs" id="storyThumbs" role="tablist" aria-label="Storyboard scenes"></div>
-          <p class="story-cap">Concept storyboard — temporary artwork. Use ← → keys to step through.</p>
-        </div>
-        <div class="journey-steps reveal">
-          <div><span class="js-n p1c">1–2</span><b>Plan together</b><p>At home, set goals and build a recipe at your own pace.</p></div>
-          <div><span class="js-n p1c">3–5</span><b>Drive with support</b><p>Brief voice prompts, seatbelt taps, early safety alerts.</p></div>
-          <div><span class="js-n p2c">6</span><b>Park &amp; transition</b><p>Parking memory, detach, clip on, and keep going on foot.</p></div>
-          <div><span class="js-n p3c">7–8</span><b>Stay connected</b><p>Share the day with family by choice; ride the bus with confidence.</p></div>
-        </div>
-      </div>
-    </section>
+<script>
+{
+const states=[
+["Welcome","Greeting","Good morning, Susan!","Wink and a wave hello","Turns toward the driver, then greets left and right","Warm white, fades on","#f4e7c8"],
+["Welcome","Birthday","Happy birthday, Robert!","Smiling eyes with a birthday cupcake","A short side-to-side greeting, only while parked","Gold, slowly brightens","#e2a85b"],
+["Welcome","Market day","Ready for our usual market?","Smile with a shopping basket","Looks at the driver and nods once","Mint, one soft pulse","#5cc6a4"],
+["Daily check","Hearing","Can you hear me clearly?","Smile with an ear and sound waves","Stays facing the driver, waiting for an answer","Mint, slow breathing","#5cc6a4"],
+["Daily check","Text size","Can you read this letter?","Face with glasses and a letter A","Done while parked; the screen holds still","Mint, one pulse once confirmed","#5cc6a4"],
+["Voice","Listening","I'm listening.","Attentive eyes with a microphone","Small nods while listening","Mint, reacts to the user's voice","#5cc6a4"],
+["Voice","Answering","Your usual route is ready.","Open eyes with a voice wave","One nod at the end of a sentence","Blue, reacts to its own voice","#7fa6e6"],
+["Music","Playing","Playing your favorites.","Content smile with music notes","A small, slow rhythm only when stopped","Lilac, low brightness","#b69de0"],
+["Attention","Cut-in, hard brake","Watch the car ahead.","Warning sign on a red glow","One short side-to-side gesture","Red, full dock strip","#d9363e"],
+["Attention","Drowsy","Shall we stop for a break?","Sleepy eyes, red glow, a cup of coffee","Short side-to-side, then looks at the driver","Red, full dock strip","#d9363e"],
+["Human help","Ask for help","Shall I text Anna for help?","Worried brows with a phone","Waits for approval, then nods","Blue while waiting, mint once sent","#7fa6e6"],
+["Engine off","Take me along","Take me with you.","PALong icon on the screen","Leans toward the driver with a short bow","Warm white, slow breathing","#f4e7c8"]];
+const docks=[["img/pal-car.jpg","Dashboard dock","Sits on a magnetic base that charges it. Once docked it switches to driving mode: voice-first, short lines, little motion.","PALong docked on a car dashboard, turned toward the driver"],
+["img/pal-bag.jpg","Bag clip","The display lifts off and clips to a bag strap. It remembers where the car is parked and guides the way back, or along a practised bus route.","PALong's display clipped to a tote bag strap, beside the body with its empty magnetic socket"]];
+const scenarios=[{"t": "1. A trip to the market", "p": "Susan, 68", "sum": "Keeping a weekly errand going as driving gets harder.", "f": "s1", "fr": [["A familiar routine feels harder", "Susan, 68, wants to keep shopping for herself, but driving, parking, and carrying groceries home are becoming harder. A newer car with more driving assistance is beyond her budget."], ["Ready before she leaves", "Before Susan leaves, PALong sets her usual route to the market and adjusts the car’s temperature for today’s weather."], ["A quick check, clearer guidance", "Before driving, Susan completes a quick hearing and vision check. PALong adjusts the navigation text size and boldness and its voice volume, then uses these settings to give clear directions during the drive."], ["A warning and an offer to rest", "A car cuts in and Susan’s smartwatch detects a rise in her heart rate. PALong asks if she wants a break while the car’s screen shows the route to a rest stop."], ["Near the entrance, ready to shop", "PALong tells Susan about a parking space near the market entrance and reminds her to take her shopping bag before getting out."], ["After shopping, back to her car", "After shopping, Susan asks where she parked and PALong guides her back to the saved location by voice."], ["Home, with help waiting", "On the way home, PALong asks to text Anna for help with the bags. Susan says yes, and Anna gets her arrival time and waits outside to help."], ["Life continues, at her own pace", "As driving becomes harder with age, PALong adapts to Susan’s changing needs, helping her feel more confident about going out. With support that fits her pace, she can keep shopping, seeing friends, and enjoying everyday life."]]}, {"t": "2. Visiting a friend", "p": "Robert", "sum": "A rural trip where the car is the only way to see friends.", "f": "s2", "fr": [["A harvest to share", "Robert is visiting Frank to celebrate his birthday, bringing vegetables from his garden. With no direct bus route between their rural homes, he relies on his car to see his friends."], ["A birthday welcome", "Before departure, PALong turns toward Robert and celebrates his birthday with a cheerful voice greeting, a cake icon, and a gentle welcoming gesture."], ["A message before departure", "PALong shares Robert’s expected arrival time with Frank as they leave, giving his friends time to prepare a birthday surprise."], ["A familiar place, a different parking spot", "When Frank suggests parking beside the barn during their call, PALong turns that detail into clear guidance, leaning right and showing an arrow toward the space."], ["Parking, one step at a time", "Using the car’s parking sensors, PALong gives short, gentle instructions to help Robert park with enough room to open his door comfortably."], ["A surprise worth the trip", "His friends welcome Robert with a birthday surprise. He shares his harvest, enjoying the chance to give as well as receive."], ["Time to head home", "As sunset approaches, PALong’s detachable display stays with Robert and gently suggests heading home before dark. Robert decides when to say goodbye."], ["Home after a meaningful day", "PALong guides Robert along his familiar route home as daylight fades. At his doorstep, its portable display welcomes him home, completing a day spent with friends."]]}, {"t": "3. A personal route recipe", "p": "Susan, with Anna", "sum": "Practising another way to get around, before it's needed.", "f": "s3", "fr": [["Learning the route together", "As Susan practices the trip with Anna, PALong records their route using GPS and finds nearby benches and restrooms. It saves a familiar, efficient path with places to pause as her personal route recipe."], ["A familiar place, another way", "On another outing, PALong guides Susan by voice along the path she practiced so she can keep going to her usual market."]]}];
+const $=s=>document.querySelector(s);
+let cur=0;
+const stEl=$("#states");
+stEl.innerHTML=states.map((s,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}"><small>${s[0]}</small><span>${s[1]}</span></button>`).join("");
+const show=i=>{cur=i;const s=states[i],n=String(i+1).padStart(2,"0");
+  $("#exImg").src=`img/face-${n}.jpg`;$("#exNum").textContent=`${n} / 12`;$("#exLed").style.background=s[6];$("#exImg").alt=`${s[1]}: ${s[3]}`;
+  $("#exGroup").textContent=s[0];$("#exSay").textContent=`“${s[2]}”`;$("#exD").textContent=s[3];$("#exM").textContent=s[4];
+  $("#exL").textContent=s[5];
+  stEl.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j==i))};
+stEl.addEventListener("click",e=>{const b=e.target.closest("button");if(b)show(+b.dataset.i)});
+$("#exPrev").onclick=()=>show((cur+11)%12);$("#exNext").onclick=()=>show((cur+1)%12);
+show(0);
+const dock=i=>{const d=docks[i];$("#dockImg").src=d[0];$("#dockImg").alt=d[3];$("#dockT").textContent=d[1];$("#dockP").textContent=d[2];
+  $("#dockTabs").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j==i))};
+$("#dockTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)dock(+b.dataset.i)});dock(0);
+const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+// storyboard
+const rail=$("#rail");let slides=[],dots=[],si=0,cs=0;
+$("#scTabs").innerHTML=scenarios.map((s,i)=>`<button role="tab" aria-selected="${i==0}" data-i="${i}">${s.t}</button>`).join("");
+const go=i=>{si=Math.max(0,Math.min(slides.length-1,i));rail.scrollTo({left:slides[si].offsetLeft-rail.offsetLeft,behavior:reduce?"auto":"smooth"})};
+const mark=()=>{let best=0,bd=1e9;slides.forEach((s,i)=>{const d=Math.abs(s.offsetLeft-rail.offsetLeft-rail.scrollLeft);if(d<bd){bd=d;best=i}});si=best;
+  $("#count").textContent=`${si+1} / ${slides.length}`;dots.forEach((d,i)=>d.classList.toggle("on",i==si))};
+const load=k=>{cs=k;const S=scenarios[k];
+  $("#scTabs").querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-selected",j==k));
+  $("#scSum").textContent=S.p+" · "+S.sum;
+  rail.innerHTML=S.fr.map((f,i)=>`<figure class="slide"><div class="plate"><img src="img/${S.f}-${i+1}.jpg" alt="Storyboard ${k+1}, frame ${i+1}: ${f[0]}" width="960" height="541"></div><figcaption><b>${i+1}. ${f[0]}</b><span>${f[1]}</span></figcaption></figure>`).join("");
+  $("#dots").innerHTML=S.fr.map((_,i)=>`<button aria-label="Frame ${i+1}"></button>`).join("");
+  slides=[...rail.children];dots=[...$("#dots").children];dots.forEach((d,i)=>d.onclick=()=>go(i));rail.scrollLeft=0;mark();};
+$("#scTabs").addEventListener("click",e=>{const b=e.target.closest("button");if(b)load(+b.dataset.i)});
+rail.addEventListener("scroll",()=>requestAnimationFrame(mark),{passive:true});
+$("#prev").onclick=()=>go(si-1);$("#next").onclick=()=>go(si+1);
+rail.addEventListener("keydown",e=>{if(e.key=="ArrowRight"){e.preventDefault();go(si+1)}if(e.key=="ArrowLeft"){e.preventDefault();go(si-1)}});
+load(0);
+// lightbox
+const lb=$("#lb");document.querySelectorAll("[data-zoom]").forEach(el=>el.addEventListener("click",()=>{lb.querySelector("img").src=el.dataset.zoom;lb.classList.add("open")}));
+lb.onclick=()=>lb.classList.remove("open");addEventListener("keydown",e=>{if(e.key=="Escape")lb.classList.remove("open")});
+// reveal, bars, nav state
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");
+  en.target.querySelectorAll(".bar b").forEach(b=>b.style.width=b.style.getPropertyValue("--w"));io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll(".rv").forEach(el=>io.observe(el));
+const secs=[...document.querySelectorAll("section[id]")],links=[...document.querySelectorAll("#links a")];
+const onScroll=()=>{const h=document.documentElement;$("#prog").style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+"%";
+  let id="";secs.forEach(s=>{if(s.getBoundingClientRect().top<120)id=s.id});links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+id))};
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+}
+</script>
 
-    <!-- ===================== DESIGN ===================== -->
-    <section class="section" id="design">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="kicker">06 — Design</p>
-          <h2>Simple, repairable, affordable. <span class="muted">Click a part to see what it does.</span></h2>
-        </div>
-        <div class="chips design-filter reveal" id="designFilter" role="toolbar" aria-label="Filter parts">
-          <button class="chip active" data-f="all">All</button>
-          <button class="chip" data-f="product">Product design</button>
-          <button class="chip" data-f="mech">Mechanical</button>
-          <button class="chip" data-f="hw">Hardware</button>
-          <button class="chip" data-f="sw">Software</button>
-        </div>
-        <div class="design reveal">
-          <div class="exploded" id="exploded">
-            <img id="explodedImg" src="assets/images/exploded-view.jpg" alt="Exploded view of the robot: head shell, display, pitch-yaw servo assembly, single-board computer, microphones, speaker, GPS, IMU, battery, base, magnetic dock and bag clip." loading="lazy" />
-            <!-- hotspots are injected by main.js (positions in % of the image) -->
-          </div>
-          <aside class="part-panel" id="partPanel" aria-live="polite">
-            <p class="pp-cat" id="ppCat">Overview</p>
-            <h3 id="ppName">Tap a numbered point</h3>
-            <p id="ppRole">Each module is off-the-shelf or 3D-printable, so the robot can be built, repaired and adapted by communities — not just factories.</p>
-            <p class="pp-cost" id="ppCost"></p>
-            <div class="bom">
-              <div class="bom-row"><span>Est. component cost</span><b id="bomTotal">$0</b></div>
-              <div class="bom-row"><span>Target retail (stand-alone)</span><b>$199</b></div>
-            </div>
-          </aside>
-        </div>
-        <div class="specs reveal">
-          <div><b>±20°</b><span>Pitch — nodding, acknowledgment</span></div>
-          <div><b>±45°</b><span>Yaw — head shake, facing who it addresses</span></div>
-          <div><b>2 docks</b><span>Magnetic dashboard + seatbelt haptic</span></div>
-          <div><b>Offline</b><span>On-board voice &amp; state manager, no cloud required</span></div>
-        </div>
-
-        <div class="software" id="software">
-          <div class="sw-head reveal">
-            <p class="kicker">Software</p>
-            <h3>Everything runs on the robot. <span class="muted">Nothing leaves it unless you say so.</span></h3>
-            <p class="muted">Offline voice, a context-aware state manager, and outing recipes stored locally. Click a module, or trace a real request through the system.</p>
-          </div>
-
-          <div class="arch-wrap reveal">
-            <div class="arch" id="arch">
-              <svg class="arch-edges" id="archEdges" aria-hidden="true"></svg>
-              <div class="lane"><p class="lane-t">01 Sense</p>
-                <button class="node" data-id="mic">Mic array + DSP</button>
-                <button class="node" data-id="imu">IMU motion</button>
-                <button class="node" data-id="dock">Dock sensor</button>
-                <button class="node" data-id="gps">GPS</button>
-              </div>
-              <div class="lane"><p class="lane-t">02 Understand</p>
-                <button class="node" data-id="wake">Wake word + VAD</button>
-                <button class="node" data-id="stt">Speech-to-text</button>
-                <button class="node" data-id="intent">Intent parser</button>
-                <button class="node" data-id="ctx">Context detector</button>
-                <button class="node" data-id="loc">Location &amp; parking memory</button>
-              </div>
-              <div class="lane"><p class="lane-t">03 Decide</p>
-                <button class="node core" data-id="state">State manager</button>
-                <button class="node core" data-id="policy">Behavior policy</button>
-                <button class="node" data-id="recipe">Outing recipe engine</button>
-                <button class="node" data-id="store">Local storage</button>
-              </div>
-              <div class="lane"><p class="lane-t">04 Act</p>
-                <button class="node" data-id="tts">Voice (TTS)</button>
-                <button class="node" data-id="face">Face display</button>
-                <button class="node" data-id="motion">Head motion</button>
-                <button class="node" data-id="haptic">Seatbelt haptics</button>
-                <button class="node opt" data-id="share">Opt-in sharing</button>
-              </div>
-            </div>
-            <aside class="arch-side">
-              <div class="node-info" id="nodeInfo" aria-live="polite">
-                <p class="ni-k" id="niK">Module</p>
-                <h4 id="niT">Tap any module</h4>
-                <p id="niD">See what it does, what it could be built with, and why.</p>
-                <p class="ni-tech" id="niTech"></p>
-              </div>
-              <div class="trace">
-                <p class="panel-label">Trace a request</p>
-                <div class="trace-btns" id="traceBtns"></div>
-                <pre class="console" id="console" aria-live="polite">// pick a request to watch it flow through the system</pre>
-              </div>
-            </aside>
-          </div>
-
-          <div class="sw-row">
-            <div class="ctx-demo reveal">
-              <p class="panel-label">Context-aware behavior — pick a situation</p>
-              <div class="chips" id="ctxChips">
-                <button class="chip active" data-s="home">At home</button>
-                <button class="chip" data-s="dash">Driving · dash</button>
-                <button class="chip" data-s="belt">Driving · seatbelt</button>
-                <button class="chip" data-s="park">Parked</button>
-                <button class="chip" data-s="walk">Walking</button>
-              </div>
-              <div class="ctx-body">
-                <div class="ctx-robot" id="ctxRobot"></div>
-                <table class="policy" id="policyTbl"><tbody></tbody></table>
-              </div>
-            </div>
-            <div class="features reveal">
-              <p class="panel-label">Key functions — hover to see the modules behind them</p>
-              <div class="feat-grid" id="featGrid"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== RESEARCH ===================== -->
-    <section class="section section-soft" id="research">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="kicker">07 — Research</p>
-          <h2>What the research told us — <span class="muted">and what we designed because of it.</span></h2>
-        </div>
-        <div class="rs-block">
-          <div class="rs-text reveal">
-            <p class="rs-tag">Driving retirement &amp; well-being</p>
-            <p>Chihuri et al. (2016), through a systematic review of 16 studies, found that driving cessation was associated with declines in physical, social, and cognitive functioning and nearly doubled the odds of depressive symptoms. Dickerson et al. (2024) identified proactive planning, collaborative decision-making, and alternative transportation as important strategies for driving retirement.</p>
-            <p class="rs-impl"><b>What it changed:</b> we support mobility transitions <em>before</em> driving cessation, through gradual practice and personalized outing recipes.</p>
-          </div>
-          <div class="research two">
-            <article class="rcard reveal">
-              <p class="badge b-lit">Systematic review</p>
-              <h3>16 studies · OR 1.91</h3>
-              <p class="find">Cessation linked to declines in physical, social and cognitive functioning; depressive-symptom odds nearly doubled.</p>
-              <p class="impl"><b>So we…</b> support independence and social connection before, during and after cessation.</p>
-              <a href="https://doi.org/10.1111/jgs.13931" target="_blank" rel="noopener">Chihuri et al. (2016) ↗</a>
-            </article>
-            <article class="rcard reveal">
-              <p class="badge b-lit">Strategies</p>
-              <h3>Plan · decide together · practice</h3>
-              <p class="find">Proactive planning, collaborative decision-making and alternative transportation support driving retirement.</p>
-              <p class="impl"><b>So we…</b> built recipes you plan together and practice while still driving.</p>
-              <a href="https://doi.org/10.1093/geroni/igae054" target="_blank" rel="noopener">Dickerson et al. (2024) ↗</a>
-            </article>
-          </div>
-        </div>
-
-        <div class="rs-block">
-          <div class="rs-text reveal">
-            <p class="rs-tag">Embodied driving assistance</p>
-            <p>Nagoya University's RoBoHoN Driver Agent project (2025) demonstrates the technical potential of conversational robots for driving reminders and feedback. However, Nakagawa et al. (2019), in a simulated driving study involving 126 participants, found protective effects among younger and middle-aged drivers but not older participants. This highlights the need for age-specific interaction design and careful evaluation of driver distraction.</p>
-            <p class="rs-impl"><b>What it changed:</b> context-aware, voice-first interaction and restrained robotic expressions while driving.</p>
-          </div>
-          <div class="research two">
-            <article class="rcard reveal">
-              <p class="badge b-prior">Prior work</p>
-              <h3>Robots can coach drivers</h3>
-              <p class="find">Conversational robots can deliver driving reminders and feedback in the car.</p>
-              <p class="impl"><b>So we…</b> use an embodied partner — and extend it beyond the vehicle.</p>
-              <span class="ref">RoBoHoN Driver Agent, Nagoya University (2025)</span>
-            </article>
-            <article class="rcard reveal">
-              <p class="badge b-lit">Simulator study · n = 126</p>
-              <h3>Age changes the effect</h3>
-              <div class="age-chart" aria-label="Protective effect observed for younger and middle-aged drivers, not for older drivers">
-                <div><span>Younger</span><i class="ok">✓</i></div>
-                <div><span>Middle-aged</span><i class="ok">✓</i></div>
-                <div><span>Older</span><i class="no">✕</i></div>
-              </div>
-              <p class="impl"><b>So we…</b> design for older drivers specifically: voice-first, minimal motion, haptics for routine cues.</p>
-              <a href="https://doi.org/10.1016/j.jsr.2019.09.010" target="_blank" rel="noopener">Nakagawa et al. (2019) ↗</a>
-            </article>
-          </div>
-        </div>
-
-        <div class="research planned-row">
-          <article class="rcard rcard-planned reveal">
-            <p class="badge b-plan">Planned</p>
-            <h3>Our own validation</h3>
-            <ul>
-              <li>Co-design sessions with older drivers and their families</li>
-              <li>Driver-distraction check in a driving simulator</li>
-              <li>Multi-week field pilot of outing recipes</li>
-            </ul>
-          </article>
-          <article class="rcard reveal">
-            <p class="badge b-lit">Context</p>
-            <h3>Life after the keys</h3>
-            <p class="find">Drivers aged 70–74 can expect about 11 more years of driving, then roughly 7 (men) to 10 (women) years relying on other transportation.</p>
-            <a href="https://doi.org/10.2105/ajph.92.8.1284" target="_blank" rel="noopener">Foley et al. (2002) ↗</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== IMPACT / OPEN SOURCE ===================== -->
-    <section class="section section-dark" id="open-source">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="kicker">08 — Impact &amp; open source</p>
-          <h2>Built to strengthen people — <span class="muted">not replace them.</span></h2>
-        </div>
-        <div class="values">
-          <div class="value reveal"><span class="v-ic">◐</span><b>Invitation, not surveillance</b><p>Family sees only what the user chooses to share. Support stays on the user's terms.</p></div>
-          <div class="value reveal"><span class="v-ic">↻</span><b>Practice before loss</b><p>New ways of getting around are learned while driving is still an option.</p></div>
-          <div class="value reveal"><span class="v-ic">☕</span><b>Places &amp; people</b><p>Recipes are built around the café, the market, and the friend who meets you there.</p></div>
-          <div class="value reveal"><span class="v-ic">⌂</span><b>Affordable &amp; open</b><p>Open files so libraries, schools and makerspaces can build and repair their own.</p></div>
-        </div>
-        <div class="pricing">
-          <div class="price reveal"><p class="pr-label">Stand-alone robot</p><p class="pr-num">$199</p><p>Target price, all features on-board.</p></div>
-          <div class="price reveal"><p class="pr-label">Smartphone kit</p><p class="pr-num">$59</p><p>Target price, uses a phone you already own (phone not included).</p></div>
-          <div class="price reveal"><p class="pr-label">Subscription</p><p class="pr-num">$0</p><p>No subscription for essential features.</p></div>
-        </div>
-        <div class="oss reveal">
-          <div>
-            <h3>What we'll publish</h3>
-            <p class="muted">Targets, not final prices. Files are published as they're validated.</p>
-          </div>
-          <ul class="oss-list">
-            <li><b>CAD</b> STEP / STL</li><li><b>BOM</b> with sources</li><li><b>Schematics</b></li>
-            <li><b>Code</b> firmware &amp; voice</li><li><b>Assembly &amp; repair</b> guides</li><li><b>License</b> &amp; how to contribute</li>
-          </ul>
-          <a class="btn btn-light" id="repoLink" href="#open-source">View repository <span aria-hidden="true">↗</span></a>
-        </div>
-      </div>
-    </section>
-
-    <!-- ===================== TEAM ===================== -->
-    <section class="section" id="team">
-      <div class="container">
-        <div class="sec-head reveal">
-          <p class="kicker">09 — Team</p>
-          <h2>The people behind <span class="rn">[NAME]</span>.</h2>
-        </div>
-        <div class="team">
-          <div class="member reveal"><div class="avatar">EK</div><b>Eunjung Kim</b><span>UX Designer</span><span>Carnegie Mellon University · 1st year Master in Interaction Design</span><a href="mailto:eunjungk@andrew.cmu.edu">eunjungk@andrew.cmu.edu</a></div>
-          <div class="member reveal"><div class="avatar">CK</div><b>Chloe Kim</b><span>UX Designer</span><span>Harvard University · 1st year Master in Design Engineering</span><a href="mailto:chloe_kim@mde.harvard.edu">chloe_kim@mde.harvard.edu</a></div>
-          <div class="member reveal"><div class="avatar">DN</div><b>Diana Nam</b><span>Robotics Engineer</span><span>Massachusetts Institute of Technology · PhD Student in Mechanical Engineering</span><a href="mailto:diananam@mit.edu">diananam@mit.edu</a></div>
-        </div>
-        <div class="roadmap reveal">
-          <div class="rm"><span class="rm-p">P0</span><b>Story &amp; research</b><p>Homepage, problem/solution, storyboard, research links.</p><span class="rm-s s-now">In progress</span></div>
-          <div class="rm"><span class="rm-p">P1</span><b>Interaction prototype</b><p>3D robot, expression &amp; head demo, dock transition, mobile.</p><span class="rm-s">Next</span></div>
-          <div class="rm"><span class="rm-p">P2</span><b>Build &amp; open</b><p>Exploded view, outing recipe demo, open-source docs.</p><span class="rm-s">Planned</span></div>
-        </div>
-        <p class="contact reveal">Questions or want to co-design with us? <a id="contactLink" href="mailto:team@example.com">team@example.com</a></p>
-      </div>
-    </section>
-  </main>
-
-  <footer class="footer">
-    <div class="container foot-in">
-      <div>
-        <p class="foot-logo"><span class="rn">[NAME]</span></p>
-        <p class="muted">Submission concept for <em>Human-Centered Robotics for Longevity</em> — Mobility &amp; Physical Safety / Aging Infrastructure.</p>
-      </div>
-      <p class="muted small">Web demos are simulations. They do not provide real navigation or vehicle-safety functions. Concept images are temporary.</p>
-    </div>
-  </footer>
-
-  <script src="assets/js/config.js"></script>
-  <script src="assets/js/robot.js"></script>
-  <script src="assets/js/pov.js"></script>
-  <script src="assets/js/main.js"></script>
-  <script src="assets/js/features.js"></script>
-  <script type="importmap">
-    { "imports": {
-        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
-        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
-    } }
-  </script>
-  <script type="module" src="assets/js/robot3d.js"></script>
+<script>
+(()=>{const puck=document.getElementById('puck'),body=document.getElementById('bodyg');if(!puck)return;
+const face=document.getElementById('simFace'),say=document.getElementById('simSay'),ring=document.getElementById('ring'),
+P=document.getElementById('pitch'),Y=document.getElementById('yaw'),pv=document.getElementById('pv'),yv=document.getElementById('yv'),
+sL=document.getElementById('seatL'),sR=document.getElementById('seatR');
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let r=0,y=0,n=0,anim=null;
+function draw(){const w=body.offsetWidth,a=y*Math.PI/180;
+ body.style.transform=`rotate(${r}deg) rotateX(${n}deg)`;
+ puck.style.transform=`perspective(700px) translateX(${Math.sin(a)*w*.1}px) rotateY(${y*.8}deg)`;
+ P.value=Math.round(r);Y.value=Math.round(y);pv.textContent=Math.round(r)+'°';yv.textContent=Math.round(y)+'°';
+ sL.classList.toggle('hot',y<-15);sR.classList.toggle('hot',y>15);}
+function go(keys){if(anim)cancelAnimationFrame(anim);if(reduce){const k=keys[keys.length-1];r=k[0];y=k[1];n=k[2];draw();return Promise.resolve();}
+ return new Promise(res=>{let i=0;const step=()=>{if(i>=keys.length){anim=null;return res();}
+  const [tr,ty,tn,ms]=keys[i],r0=r,y0=y,n0=n,t0=performance.now();
+  const f=now=>{const k=Math.min(1,(now-t0)/(ms||350)),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;r=r0+(tr-r0)*e;y=y0+(ty-y0)*e;n=n0+(tn-n0)*e;draw();
+   if(k<1)anim=requestAnimationFrame(f);else{i++;step();}};anim=requestAnimationFrame(f);};step();});}
+const E=[['Greeting','01'],['Listening','06'],['Answering','07'],['Attention','09'],['Drowsy','10']];
+const rings={'01':'#a9c8ff','06':'#a9c8ff','07':'#a9c8ff','09':'#ff6b72','10':'#ff6b72'};
+function setFace(k,label){face.src=`img/face-${k}.jpg`;face.alt=label+' face';ring.style.setProperty('--led',rings[k]||'#a9c8ff');
+ document.querySelectorAll('#exprs button').forEach(b=>b.classList.toggle('on',b.dataset.n===k));}
+const ex=document.getElementById('exprs');
+E.forEach(([l,k])=>{const b=document.createElement('button');b.dataset.n=k;b.innerHTML=`<img src="img/face-${k}.jpg" alt="">${l}`;b.onclick=()=>setFace(k,l);ex.appendChild(b);});
+const nod=()=>go([[r,y,18,240],[r,y,-4,220],[r,y,12,200],[r,y,0,260]]),
+ tilt=()=>go([[9,y,0,380],[9,y,0,500],[0,y,0,380]]),
+ shake=()=>go([[r,-22,0,220],[r,22,0,280],[r,-12,0,220],[r,0,0,220]]);
+const S=[
+ ['Start of trip','Turns to the driver + nod','01',"Good morning! Your usual route is ready.",async()=>{await go([[0,-35,0,500]]);await nod();}],
+ ['Cut-in, hard brake','Red light + one quick turn','09',"Watch the car ahead.",async()=>{await go([[0,-30,0,300]]);await go([[0,-48,0,160],[0,-14,0,200],[0,-30,0,200]]);}],
+ ['Drowsy driver','Turns to the driver, tilts gently','10',"Shall we stop for a break?",async()=>{await go([[0,-40,0,600],[-8,-40,0,500],[-8,-40,0,700],[0,-40,0,400]]);}],
+ ['Passenger present','Turns to show who it is talking to','07',"Hi Anna! We'll be there in ten minutes.",async()=>{await go([[0,45,0,700]]);await go([[0,45,14,200],[0,45,0,220]]);}]];
+const sc=document.getElementById('scns');
+S.forEach(([t,d,k,line,run])=>{const b=document.createElement('button');b.innerHTML=`<i>▶</i><span><b>${t}</b><small>${d}</small></span>`;
+ b.onclick=async()=>{sc.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));setFace(k,t);say.textContent=line;await run();};sc.appendChild(b);});
+document.getElementById('mNod').onclick=nod;document.getElementById('mTilt').onclick=tilt;document.getElementById('mShake').onclick=shake;
+document.getElementById('mReset').onclick=()=>{setFace('01','Greeting');go([[0,0,0,400]]);};
+P.oninput=()=>{if(anim)cancelAnimationFrame(anim);r=+P.value;draw();};Y.oninput=()=>{if(anim)cancelAnimationFrame(anim);y=+Y.value;draw();};
+setFace('01','Greeting');draw();})();
+</script>
+<script>(()=>{const b=document.getElementById("toTop");const f=()=>b.classList.toggle("show",scrollY>600);addEventListener("scroll",f,{passive:true});f();b.onclick=()=>scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});})();</script>
 </body>
 </html>
